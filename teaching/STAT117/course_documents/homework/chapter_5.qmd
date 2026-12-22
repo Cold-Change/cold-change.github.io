@@ -281,7 +281,7 @@ Create a contingency table that gives the breakdown of the vote on perjury (`vot
 
 ### Exercise 5.28
 
-Read the following excerpt from the article [“TV, video games at night may cause sleep problems in kids”](http://healthland.time.com/2011/06/27/tv-video-games-at-night-may-cause-sleep-problems-in-kids/), by Amanda Gardner on June 27, 2011. You do not need to read the entire article to answer the related questions.
+Read the following excerpt from the article [“TV, video games at night may cause sleep problems in kids”](https://time.com/archive/7141182/tv-video-games-at-night-may-cause-sleep-problems-in-kids/), by Amanda Gardner on June 27, 2011. You do not need to read the entire article to answer the related questions.
 
 > Watching television or playing video games close to bedtime can act like a jolt of caffeine to young children, making them more likely to experience difficulty falling asleep, nightmares, and daytime fatigue, a new study in the journal *Pediatrics* suggests.
 >

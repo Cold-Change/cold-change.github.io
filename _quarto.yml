@@ -23,20 +23,20 @@ website:
   navbar:
     left:
     - text: CV
-      href: cv/index.qmd
+      href: cv/index.html
     - text: Teaching
       menu:
       - text: Overview
-        href: teaching/index.qmd
+        href: teaching/index.html
       - text: 'STAT117 Introduction to Statistics: Spring 2027'
-        href: teaching/STAT117/index.qmd
+        href: teaching/STAT117/index.html
   sidebar:
   - id: stat117
     contents:
     - text: Syllabus
-      href: teaching/STAT117/syllabus.qmd
+      href: teaching/STAT117/syllabus.html
     - text: Weeks
-      href: teaching/STAT117/weeks/index.qmd
+      href: teaching/STAT117/weeks/index.html
       contents:
       - text: Week 1
         href: teaching/STAT117/weeks/week_1/week_1.html
@@ -69,9 +69,9 @@ website:
       - text: Week 15
         href: teaching/STAT117/weeks/week_15/week_15.html
     - text: Course documents
-      href: teaching/STAT117/course_documents/index.qmd
+      href: teaching/STAT117/course_documents/index.html
     - text: Datasets
-      href: teaching/STAT117/data/index.qmd
+      href: teaching/STAT117/data/index.html
 format:
   html:
     theme: cosmo
