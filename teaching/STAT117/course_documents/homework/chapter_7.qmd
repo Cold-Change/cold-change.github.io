@@ -1,0 +1,22 @@
+---
+title: "Chapter 7"
+---
+
+### Exercise 7.1
+
+(NELS dataset) Create a frequency table of the variable `EDEXPECT`, which indicates the highest level of education students in eighth grade expect to achieve eventually. If one student is selected at random from the NELS data set, what is the probability that:
+
+a. The student anticipates earning a bachelor's degree?
+b. The student anticipates earning a master's degree?
+c. The student anticipates earning either a bachelor's or master's degree?
+d. The student anticipates earning something other than a bachelor's degree?
+
+<details>
+<summary>Show solution</summary>
+
+a. $159/500 = .32$.
+b. $190/500 = .38$.
+c. $(159 + 190)/500 = .32 + .38 = .70$.
+d. $1 - .32 = .68$.
+
+</details>

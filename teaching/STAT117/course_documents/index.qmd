@@ -1,0 +1,86 @@
+---
+title: "Course documents"
+---
+
+You can find all course documents here as a reference page.  Please refer to the [weekly modules](../weeks/index.qmd) for specifics on what you need to do each week.
+
+## Lecture slides
+
+- [Chapter 1: Introduction](all_lectures/chapter_1_slide.html)
+- [Chapter 2: Examining Univariate Distributions](all_lectures/chapter_2_slide.html)
+- [Chapter 3: Locations, Spread, and Skewness](all_lectures/chapter_3_slide.html)
+- [Chapter 4: Transformations and Z-scores](all_lectures/chapter_4_slide.html)
+- [Chapter 5: Bivariate relationships](all_lectures/chapter_5_slide.html)
+- [Chapter 6: Simple Linear Regression](all_lectures/chapter_6_slide.html)
+- [Chapter 7: Basic (Discrete) Probability](all_lectures/chapter_7_slide.html)
+- [Chapter 8: Normal Distribution](all_lectures/chapter_8_slide.html)
+- [Chapter 9: Central Limit Theorem (using a few examples)](all_lectures/Chapter_9_slide.html)
+- [Chapter 11: Inferences Involving the Mean](all_lectures/chapter_11_slide.html)
+- [Chapter 13: Analysis of Variance (ANOVA)](all_lectures/Chapter_13_slide.html)
+
+- [Introduction to Inferential Statistics](../../../topics/Intro_to_Inferential.html)
+
+## StatChat
+
+- [StatChat1: What is a bivariate relationship](https://youtu.be/xWy2PzISjco)
+- [StatChat2: Scatterplot examples](https://youtu.be/F24R1WWqiKM)
+
+
+## Homework
+
+Homework exercise questions are adopted from the textbook *Statistics Using IBM SPSS (3rd edition)*, by S. Weinberg and S. Abramowitz, Cambridge University Press ISBN 9781107461222.
+
+Solutions are provided in the same document.
+
+If a dataset is missing, or if you find a typo/error, please let me know.
+
+- [Homework Chapter 1](homework/chapter_1.qmd)
+- [Homework Chapter 2](homework/chapter_2.qmd)
+- [Homework Chapter 3](homework/chapter_3.qmd)
+- [Homework Chapter 4](homework/chapter_4.qmd)
+- [Homework Chapter 5](homework/chapter_5.qmd)
+- [Homework Chapter 6](homework/chapter_6.qmd)
+- [Homework Chapter 7](homework/chapter_7.qmd)
+- [Homework Chapter 8](homework/chapter_8.qmd)
+- [Homework Chapter 9](homework/chapter_9.qmd)
+- [Homework Chapter 11](homework/chapter_11.qmd)
+- [Homework Chapter 13](homework/chapter_13.qmd)
+
+
+## Assignment
+
+- [Assignment 1: Jamovi Introduction](assignment/assignment_1.qmd)
+- [Assignment 2: NYC Apartments](assignment/assignment_2.qmd)
+- [Assignment 3: Song length transformation](assignment/assignment_3.qmd)
+- Assignment 4: Bivariate relationship in-class exercise (see Moodle)
+- [Assignment 5: Contingency table (and clustered bar graph)](assignment/assignment_5.qmd)
+- [Assignment 6: R in Jamovi](assignment/assignment_6.qmd)
+
+
+## Practice exams
+
+- [Practice Exam 1](exam_reviews/practice_exam_1_blank.qmd)
+- [Practice Exam 1 solution](exam_reviews/practice_exam_1_solution.qmd)
+- [Practice Exam 2](exam_reviews/practice_exam_2_blank.qmd)
+- [Practice Exam 2 solution](exam_reviews/practice_exam_2_solution.qmd)
+- [Practice Exam 3](exam_reviews/practice_exam_3_blank.qmd)
+- [Practice Exam 3 solution](exam_reviews/practice_exam_3_solution.qmd)
+
+## Exam solutions
+
+- [Exam 1 solution](FA2026_exam1_JMV_solution.pdf)
+- [Exam 2 solution](FA2026_exam2_JMV_solution.pdf)
+- [Exam 3 solution](FA2026_exam3_JMV_solution.pdf)
+
+## Final Exam
+
+- [Practice Final Exam](Final%202016%20fall%20-%20JMV.pdf) and [solution](Final%202016%20fall%20solutions.pdf). Note: this is a final exam from 2016 and some details in the solution may not reflect the current course material (especially regarding Jamovi vs SPSS).  Changes include:
+
+  - You do not need "excel calculator" or the z-score step for probability calculations relating to the normal distribution, as Jamovi allows you to use the R code `pnorm` (Q4).
+  - You do not need to manually divide by 2 for one-sided t tests.
+  - You do not need to check for normality using skewness ratio (Q10).
+  - You do not need to manually calculate effect sizes (like cohen's d or R-squared in ANOVA).
+
+If you are uncertain about anything, reach out to me and include a screenshot of the questions you are unsure about.
+
+As mentioned, I recommend also studying the three midterm exams this semester and their solutions.

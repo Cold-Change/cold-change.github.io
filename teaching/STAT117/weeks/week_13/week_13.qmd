@@ -1,0 +1,31 @@
+---
+title: "Week 13"
+format: html
+---
+
+## Overview
+
+- Nov 24 (Tuesday): asynchronous lecture
+- Nov 26 (Thursday): no class — Thanksgiving 🦃🍂
+
+
+
+## Tuesday, Nov 24 (asynchronous)
+
+Study **paired Samples t-test** and **independent samples t-test** from [Chapter 11](../../course_documents/all_lectures/chapter_11_slide.html).  The quiz on Tuesday after Thanksgiving will be on independent samples t-test, similar to Example 7 on page 35 of the slide.
+
+Descriptive videos:
+
+- [Paired Samples t-test](https://youtu.be/DJUqXXRtSTU)
+- [Independent Samples t-test](https://youtu.be/Bd_wv6o1gOs)
+
+You can find more examples in the [Chapter 11 homework](../../course_documents/homework/chapter_11.qmd).
+
+I have also posted exam 3 reviews (under [course documents](../../course_documents/index.qmd)) in case you want to get a headstart. You can skip Question 4 for now (Central Limit Theorem, which we will cover on Tuesday after Thanksgiving).
+
+
+
+
+## Thursday, Nov 26 (no class)
+
+No class. 

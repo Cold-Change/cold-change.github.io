@@ -1,0 +1,86 @@
+---
+title: "Dataset"
+---
+
+## SPSS data
+
+### Combined Class data
+
+These data were collected by STAT117 students at Drew University.
+
+- [Combined Class Books.sav](../../../dataset/Combined%20Class%20Books.sav){download="Combined Class Books.sav"}
+- [Combined Class Charities.sav](../../../dataset/Combined%20Class%20Charities.sav){download="Combined Class Charities.sav"}
+- [Combined Class Movies.sav](../../../dataset/Combined%20Class%20Movies.sav){download="Combined Class Movies.sav"}
+- [Combined Class NJ homes FA18.sav](../../../dataset/Combined%20Class%20NJ%20homes%20FA18.sav){download="Combined Class NJ homes FA18.sav"}
+- [Combined Class NYC Apartments.sav](../../../dataset/Combined%20Class%20NYC%20Apartments.sav){download="Combined Class NYC Apartments.sav"}
+- [Combined Class Recipes.sav](../../../dataset/Combined%20Class%20Recipes.sav){download="Combined Class Recipes.sav"}
+- [Combined Class Shoes.sav](../../../dataset/Combined%20Class%20Shoes.sav){download="Combined Class Shoes.sav"}
+- [Combined Class Song Data.sav](../../../dataset/Combined%20Class%20Song%20Data.sav){download="Combined Class Song Data.sav"}
+- [Combined Class eBayToys.sav](../../../dataset/Combined%20Class%20eBayToys.sav){download="Combined Class eBayToys.sav"}
+
+### Textbook data
+
+These data are from *Statistics Using IBM SPSS (3rd edition)*, by S. Weinberg and S. Abramowitz, Cambridge University Press ISBN 9781107461222. A description of these datasets can be found in the [Appendix A data set descriptions](../../../dataset/Appendix_A_Data_Set_Descriptions_final.pdf){target="_blank"}.
+
+- [NELS.sav](../../../dataset/NELS.sav){download="NELS.sav"}
+- [Blood.sav](../../../dataset/Blood.sav){download="Blood.sav"}
+- [Currency.sav](../../../dataset/Currency.sav){download="Currency.sav"}
+- [Framingham.sav](../../../dataset/Framingham.sav){download="Framingham.sav"}
+- [Hamburg.sav](../../../dataset/Hamburg.sav){download="Hamburg.sav"}
+- [Icecream.sav](../../../dataset/Icecream.sav){download="Icecream.sav"}
+- [Impeach.sav](../../../dataset/Impeach.sav){download="Impeach.sav"}
+- [Learndis.sav](../../../dataset/Learndis.sav){download="Learndis.sav"}
+- [Marijuana.sav](../../../dataset/Marijuana.sav){download="Marijuana.sav"}
+- [States.sav](../../../dataset/States.sav){download="States.sav"}
+- [Temp.sav](../../../dataset/Temp.sav){download="Temp.sav"}
+- [Wages.sav](../../../dataset/Wages.sav){download="Wages.sav"}
+- [basketball.sav](../../../dataset/basketball.sav){download="basketball.sav"}
+- [mandex.sav](../../../dataset/mandex.sav){download="mandex.sav"}
+- [stepping.sav](../../../dataset/stepping.sav){download="stepping.sav"}
+
+### Other SPSS data
+
+- [child_care.sav](../../../dataset/child_care.sav){download="child_care.sav"}
+
+    Survey on Where Parents Look for and Find Information and How They Use Information When Selecting Child Care, United States, 2024 ([ICPSR 39220](https://www.childandfamilydataarchive.org/cfda/archives/cfda/studies/39220)), conducted by United States Department of Health and Human Services, Administration for Children and Families, Office of Planning, Research, and Evaluation (OPRE).  This dataset here has been edited to have fewer variables for easier handling in class exercises.
+
+
+- [GSS_SP2026.sav](../../../dataset/GSS_SP2026.sav){download="GSS_SP2026.sav"}
+
+    The [General Social Survey](https://gss.norc.org/) is a large scale sociological survey conducted by [NORC at the University of Chicago](https://www.norc.org/). This dataset here has been edited to have fewer variables and respondents for easier handling in class exercises.
+
+
+- [Music.sav](../../../dataset/Music.sav){download="Music.sav"}
+
+
+- [Student Survey.sav](../../../dataset/Student%20Survey.sav){download="Student Survey.sav"}
+
+
+- [Young People Survey partial.sav](../../../dataset/Young%20People%20Survey%20partial.sav){download="Young People Survey partial.sav"}
+
+    A smaller dataset (with selective variables) based on the [Young People Survey](https://www.kaggle.com/datasets/miroslavsabo/young-people-survey/data).  Participants include students of a Statistics class at [Comenius University Bratislava](https://uniba.sk/en/) (Slovakia), as well as their invited friends. 
+
+
+- [United States Colleges.sav](../../../dataset/United%20States%20Colleges.sav){download="United States Colleges.sav"}
+
+- [NJ Restaurants.sav](../../../dataset/NJ%20Restaurants.sav){download="NJ Restaurants.sav"}
+
+
+## Data related to final and practice final
+
+- [PAseniors.sav](../../../dataset/PAseniors.sav){download="PAseniors.sav"}
+
+- [carseats.sav](../../../dataset/carseats.sav){download="carseats.sav"}
+
+- [Divorce.sav](../../../dataset/Divorce.sav){download="Divorce.sav"}
+
+
+## CSV data
+
+- [AllCountries.csv](../../../dataset/AllCountries.csv){download="AllCountries.csv"}
+
+    Information on 217 countries collected for 2023 (or most recent available year). Source: [Lock5Data](https://www.lock5stat.com/datapage4e.html). Variable documentation can be found [here](../../../dataset/AllCountries_doc.qmd).
+
+- [NBAplayers2024.csv](../../../dataset/NBAplayers2024.csv){download="NBAplayers2024.csv"}
+
+    Information on 237 NBA players from the 2023-2024 regular season. Source: [Lock5Data](https://www.lock5stat.com/datapage4e.html). Variable documentation can be found [here](../../../dataset/NBAplayers2024_doc.qmd).

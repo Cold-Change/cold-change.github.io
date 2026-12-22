@@ -1,0 +1,193 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "**/*.qmd"
+    - "!teaching/STAT120/lectures/lecture_1/lecture_1_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_2/lecture_2_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_3/lecture_3_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_4/lecture_4_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_5/lecture_5_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_6/lecture_6_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_7/lecture_7_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_8/lecture_8_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_9/lecture_9_slide.qmd"
+    - "!teaching/STAT120/lectures/lecture_10/lecture_10_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_1_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_2_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_3_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_4_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_5_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_6_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_7_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/chapter_8_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/Chapter_9_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/Chapter_11_slide.qmd"
+    - "!teaching/STAT117/course_documents/all_lectures/Chapter_13_slide.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_1.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_2.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_3.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_4.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_5.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_6.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_7.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_8.qmd"
+    - "!teaching/DATA352/course_documents/all_lectures/Lecture_9.qmd"
+  post-render:
+    - ./render_lecture_slides.sh
+
+execute:
+  freeze: auto
+  
+website:
+  title: "Yi Lu"
+  navbar:
+    left:
+      - research.qmd
+      - text: CV
+        href: cv/index.qmd
+      - text: Teaching
+        menu:
+          - text: Overview
+            href: teaching/index.qmd
+          - text: Stat 120/DATA505 Statistical Computing in R
+            href: teaching/STAT120/index.qmd
+          - text: Stat 117 Introduction to Statistics
+            href: teaching/STAT117/index.qmd
+          - text: DATA 352/551 Modeling and Simulation
+            href: teaching/DATA352/index.qmd
+  
+  sidebar:
+    - id: stat120
+      contents:
+        - text: "Syllabus"
+          href: teaching/STAT120/syllabus.qmd
+        - text: "Schedule and reminders"
+          href: teaching/STAT120/schedule.qmd
+        - text: "Lectures"
+          href: teaching/STAT120/lectures/index.qmd
+          contents:
+            - text: "Lecture 1"
+              href: teaching/STAT120/lectures/lecture_1/lecture_1.html
+            - text: "Lecture 2"
+              href: teaching/STAT120/lectures/lecture_2/lecture_2.html
+            - text: "Lecture 3"
+              href: teaching/STAT120/lectures/lecture_3/lecture_3.html
+            - text: "Lecture 4"
+              href: teaching/STAT120/lectures/lecture_4/lecture_4.html
+            - text: "Lecture 5"
+              href: teaching/STAT120/lectures/lecture_5/lecture_5.html
+            - text: "Lecture 6"
+              href: teaching/STAT120/lectures/lecture_6/lecture_6.html
+            - text: "Lecture 7"
+              href: teaching/STAT120/lectures/lecture_7/lecture_7.html
+            - text: "Lecture 8"
+              href: teaching/STAT120/lectures/lecture_8/lecture_8.html
+            - text: "Lecture 9"
+              href: teaching/STAT120/lectures/lecture_9/lecture_9.html
+            - text: "Lecture code"
+              href: teaching/STAT120/lectures/lecture_notes/index.qmd
+        - text: "Homework"
+          href: teaching/STAT120/homework/index.qmd
+        - text: "Exam reviews"
+          href: teaching/STAT120/exams/index.qmd
+        - text: "Final project"
+          href: teaching/STAT120/final_project.qmd
+        - text: "Datasets"
+          href: teaching/STAT120/data/index.qmd
+        - text: "Resources"
+          href: teaching/STAT120/resources/index.qmd
+
+
+    - id: stat117
+      contents:
+        - text: "Syllabus"
+          href: teaching/STAT117/syllabus.qmd
+        - text: "Weeks"
+          href: teaching/STAT117/weeks/index.qmd
+          contents:
+            - text: "Week 1"
+              href: teaching/STAT117/weeks/week_1/week_1.html
+            - text: "Week 2"
+              href: teaching/STAT117/weeks/week_2/week_2.html
+            - text: "Week 3"
+              href: teaching/STAT117/weeks/week_3/week_3.html
+            - text: "Week 4"
+              href: teaching/STAT117/weeks/week_4/week_4.html
+            - text: "Week 5"
+              href: teaching/STAT117/weeks/week_5/week_5.html
+            - text: "Week 6"
+              href: teaching/STAT117/weeks/week_6/week_6.html
+            - text: "Week 7"
+              href: teaching/STAT117/weeks/week_7/week_7.html
+            - text: "Week 8"
+              href: teaching/STAT117/weeks/week_8/week_8.html
+            - text: "Week 9"
+              href: teaching/STAT117/weeks/week_9/week_9.html
+            - text: "Week 10"
+              href: teaching/STAT117/weeks/week_10/week_10.html
+            - text: "Week 11"
+              href: teaching/STAT117/weeks/week_11/week_11.html
+            - text: "Week 12"
+              href: teaching/STAT117/weeks/week_12/week_12.html
+            - text: "Week 13"
+              href: teaching/STAT117/weeks/week_13/week_13.html
+            - text: "Week 14"
+              href: teaching/STAT117/weeks/week_14/week_14.html
+            - text: "Week 15"
+              href: teaching/STAT117/weeks/week_15/week_15.html
+        - text: "Course documents"
+          href: teaching/STAT117/course_documents/index.qmd
+        - text: "Datasets"
+          href: teaching/STAT117/data/index.qmd
+
+    - id: data352
+      contents:
+        - text: "Syllabus"
+          href: teaching/DATA352/syllabus.qmd
+        - text: "Weeks"
+          href: teaching/DATA352/weeks/index.qmd
+          contents:
+            - text: "Week 1"
+              href: teaching/DATA352/weeks/week_1/week_1.qmd
+            - text: "Week 2"
+              href: teaching/DATA352/weeks/week_2/week_2.qmd
+            - text: "Week 3"
+              href: teaching/DATA352/weeks/week_3/week_3.qmd
+            - text: "Week 4"
+              href: teaching/DATA352/weeks/week_4/week_4.qmd
+            - text: "Week 5"
+              href: teaching/DATA352/weeks/week_5/week_5.qmd
+            - text: "Week 6"
+              href: teaching/DATA352/weeks/week_6/week_6.qmd
+            - text: "Week 7"
+              href: teaching/DATA352/weeks/week_7/week_7.qmd
+            - text: "Week 8"
+              href: teaching/DATA352/weeks/week_8/week_8.qmd
+            - text: "Week 9"
+              href: teaching/DATA352/weeks/week_9/week_9.qmd
+            - text: "Week 10"
+              href: teaching/DATA352/weeks/week_10/week_10.qmd
+            - text: "Week 11"
+              href: teaching/DATA352/weeks/week_11/week_11.qmd
+            - text: "Week 12"
+              href: teaching/DATA352/weeks/week_12/week_12.qmd
+            - text: "Week 13"
+              href: teaching/DATA352/weeks/week_13/week_13.qmd
+            - text: "Week 14"
+              href: teaching/DATA352/weeks/week_14/week_14.qmd
+            - text: "Week 15"
+              href: teaching/DATA352/weeks/week_15/week_15.qmd
+        - text: "Course documents"
+          href: teaching/DATA352/course_documents/index.qmd
+        - text: "Resources"
+          href: teaching/DATA352/resources/index.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+
+
+

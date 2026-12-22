@@ -1,0 +1,26 @@
+---
+title: "Week 9"
+format: html
+---
+
+## Overview
+
+- Oct 27 (Tuesday): in-person lecture
+- Oct 29 (Thursday): in-person lecture, **quiz 6**
+
+
+## Tuesday, Oct 27
+
+We will go over [Chapter 6](../../course_documents/all_lectures/chapter_6_slide.html) in class.  The left over content of [Chapter 5](../../course_documents/all_lectures/chapter_5_slide.html) will be discussed on Thursday instead, mostly as a review.  Homework for [Chapter 5](../../course_documents/homework/chapter_5.html) and [Chapter 6](../../course_documents/homework/chapter_6.html) have been posted.
+
+[Link to fullscreen](../../course_documents/all_lectures/chapter_6_slide.html){target="_blank"}
+
+<iframe src="../../course_documents/all_lectures/chapter_6_slide.html" width="100%" height="650px" style="border:none;"></iframe>
+
+## Thursday, Oct 29
+
+We will start with **quiz 6** on the topic of simple linear regression.  We will then finish the remaining slides of [Chapter 5](../../course_documents/all_lectures/chapter_5_slide.html).
+
+In preparation for next Tuesday's **exam 2**, go over the [practice exam](../../course_documents/exam_reviews/practice_exam_2_blank.qmd) (only go over the [solution](../../course_documents/exam_reviews/practice_exam_2_solution.qmd) after you have attempted the problems).  You can download the pdf format which might look better.
+
+Exam 2 covers [Chapter 4](../../course_documents/all_lectures/chapter_4_slide.html) (only the second half, z-scores), [Chapter 5](../../course_documents/all_lectures/chapter_5_slide.html), and [Chapter 6](../../course_documents/all_lectures/chapter_6_slide.html).

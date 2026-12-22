@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="chapter_3_slide_files/libs/clipboard/clipboard.min.js"></script>
+<script src="chapter_3_slide_files/libs/quarto-html/tabby.min.js"></script>
+<script src="chapter_3_slide_files/libs/quarto-html/popper.min.js"></script>
+<script src="chapter_3_slide_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="chapter_3_slide_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="chapter_3_slide_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="chapter_3_slide_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <title>Chapter 3: Location, Spread, and Skewness</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="chapter_3_slide_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="chapter_3_slide_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="chapter_3_slide_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link href="chapter_3_slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="chapter_3_slide_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="chapter_3_slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="chapter_3_slide_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="chapter_3_slide_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="chapter_3_slide_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="center">
+  <h1 class="title">Chapter 3: Location, Spread, and Skewness</h1>
+  <p class="subtitle">STAT117: Introduction to Statistics</p>
+</section>
+<section id="overview" class="slide level2">
+<h2>Overview</h2>
+<p>In Chapter 2, we learned a few tools to examine univariate <em>distributions</em>. For any distribution, what properties are we looking at exactly?</p>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="fu">library</span>(Lock5Data)</span>
+<span id="cb1-2"><a href=""></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href=""></a></span>
+<span id="cb1-4"><a href=""></a>NBAPlayers2024 <span class="sc">%&gt;%</span></span>
+<span id="cb1-5"><a href=""></a>  <span class="fu">filter</span>(FGAttempt <span class="sc">&gt;</span> <span class="dv">50</span>, Pos <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"PG"</span>, <span class="st">"SF"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb1-6"><a href=""></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Pos, <span class="at">y =</span> FGPct, <span class="at">fill =</span> Pos)) <span class="sc">+</span></span>
+<span id="cb1-7"><a href=""></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb1-8"><a href=""></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Field Goal % by Position (NBA 2023-24)"</span>,</span>
+<span id="cb1-9"><a href=""></a>       <span class="at">x =</span> <span class="st">"Position"</span>, </span>
+<span id="cb1-10"><a href=""></a>       <span class="at">y =</span> <span class="st">"Field Goal Percentage"</span>) <span class="sc">+</span></span>
+<span id="cb1-11"><a href=""></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb1-12"><a href=""></a></span>
+<span id="cb1-13"><a href=""></a>NBAPlayers2024 <span class="sc">%&gt;%</span></span>
+<span id="cb1-14"><a href=""></a>  <span class="fu">filter</span>(FGAttempt <span class="sc">&gt;</span> <span class="dv">50</span>, Pos <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"C"</span>, <span class="st">"PG"</span>, <span class="st">"SF"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb1-15"><a href=""></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> FGPct, <span class="at">fill =</span> Pos)) <span class="sc">+</span></span>
+<span id="cb1-16"><a href=""></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.02</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb1-17"><a href=""></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Pos, <span class="at">ncol =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-18"><a href=""></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Field Goal % by Position (NBA 2023-24)"</span>,</span>
+<span id="cb1-19"><a href=""></a>       <span class="at">x =</span> <span class="st">"Field Goal Percentage"</span>, </span>
+<span id="cb1-20"><a href=""></a>       <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb1-21"><a href=""></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="chapter_3_slide_files/figure-revealjs/unnamed-chunk-1-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="chapter_3_slide_files/figure-revealjs/unnamed-chunk-1-2.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+This example previews the three properties studied in this chapter: <strong>location</strong> (where is FG% centered for each position?), <strong>spread</strong> (how much does FG% vary within each position?), and <strong>shape</strong> (is the distribution symmetric or skewed?). We see that Centers typically have higher field goal percentages (measure of location), but their percentages are more variable (measure of spread) and the distribution appears slightly right-skewed (measure of shape). Point guards have lower field goal percentages, on average, but their percentages are more consistent and the distribution is roughly symmetric.
+</details>
+</section>
+<section id="numeric-summaries-of-data" class="slide level2 nostretch scrollable">
+<h2>Numeric summaries of data</h2>
+<p>In addition to visualizations, we can use <strong>numeric summaries</strong> of data to describe a distribution.</p>
+<p>A numeric summary of data is called a <strong>statistic</strong>, i.e., the sample mean is a statistic; the sample maximum is a statistic, etc.</p>
+<p><img data-src="L3-summary.png" style="width:130.0%"></p>
+<p>Common statistics can be grouped by what they measure:</p>
+<ol type="1">
+<li>Location (central tendency): mean, median, mode, percentiles (esp.&nbsp;Q1, Q2, Q3)</li>
+<li>Spread (dispersion): range, interquartile range (IQR), standard deviation (SD), variance</li>
+<li>Shape of distribution: skewness ratio</li>
+</ol>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+These three categories of statistics (location, spread, shape) organize the rest of the chapter.
+</details>
+</section>
+<section>
+<section id="location-central-tendency" class="title-slide slide level1 center">
+<h1>Location (central tendency)</h1>
+
+</section>
+<section id="mean-median-and-mode" class="slide level2">
+<h2>mean, median, and mode</h2>
+<p>Example 1: How many hours did you sleep?</p>
+<ul>
+<li><p>Mean:</p></li>
+<li><p>Median:</p></li>
+<li><p>Mode:</p></li>
+</ul>
+<p>Example 2: type of recipe (1=Appetizer, 2=Main course, 3=Dessert, 4=Other). Can we calculate mean? Median? Mode?</p>
+<p>Example 3: average preparation time (1=0 to 30 min, 2=30 min to 1 hour, 3=1 hour to 2 hours, 4 = 2 hours and above). Can we calculate mean? Median? Mode?</p>
+<p>Recall, <strong>Likert scale variables</strong> are treated like numeric variables and people frequently calculate the mean for Likert scale variables.</p>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p>How many hours did you sleep? Sleep hours is a <strong>continuous</strong> variable, so mean, median, and mode can all be calculated.</p>
+<p>As an example, let’s say the data is 7, 8, 6, 5, 7, 9, 7. The mean is (7+8+6+5+7+9+7)/7 = 49/7 = 7 hours. The median is the middle value when sorted: 5, 6, 7, 7, 7, 8, 9 → median = 7 hours. The mode is the most frequent value: mode = 7 hours.</p>
+<p>Type of recipe (1=Appetizer, 2=Main course, 3=Dessert, 4=Other) is a <strong>nominal</strong> variable — the numeric codes are arbitrary labels with no order. Only the <strong>mode</strong> (the most common category) is meaningful; mean and median should not be calculated.</p>
+<p>Average preparation time (1=0-30 min, …, 4=2+ hours) is an <strong>ordinal</strong> variable — the categories are ordered, so <strong>median</strong> and <strong>mode</strong> are meaningful, but the <strong>mean</strong> should generally be avoided.</p>
+Likert scale items are technically ordinal, but by common (if debated) convention they are often treated as scale/continuous variables, and the mean is frequently reported.
+</details>
+</section>
+<section id="choosing-appropriate-statistics" class="slide level2">
+<h2>Choosing appropriate statistics</h2>
+<p>Example: (NELS dataset) provide interpretations for some of the statistics in the table below. Pay attention to what statistics should not be interpretated.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>famsize:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NULL</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>region:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    Northeast North Central         South          West 
+            1             2             3             4 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>hwkin12:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            None Less than 1 Hour        1-3 Hours        4-6 Hours 
+               0                1                2                3 
+       7-9 Hours      10-12 Hours      13-15 Hours      16-20 Hours 
+               4                5                6                7 
+   Over 20 Hours 
+               8 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ DESCRIPTIVES
+
+ Descriptives                                
+ ─────────────────────────────────────────── 
+              famsize    region    hwkin12   
+ ─────────────────────────────────────────── 
+   N              500       500        497   
+   Missing          0         0          3   
+   Mean          4.69      2.46       3.43   
+   Median        4.00      2.00       3.00   
+   Mode          4.00      2.00       2.00   
+ ─────────────────────────────────────────── </code></pre>
+</div>
+</div>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a><span class="fu">library</span>(haven)</span>
+<span id="cb9-2"><a href=""></a><span class="fu">library</span>(jmv)</span>
+<span id="cb9-3"><a href=""></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-4"><a href=""></a>mydata <span class="ot">&lt;-</span> <span class="fu">read_sav</span>(<span class="st">"../../../../dataset/NELS.sav"</span>)</span>
+<span id="cb9-5"><a href=""></a><span class="fu">cat</span>(<span class="st">"famsize:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-6"><a href=""></a><span class="fu">attr</span>(mydata<span class="sc">$</span>famsize, <span class="st">"labels"</span>)</span>
+<span id="cb9-7"><a href=""></a><span class="fu">cat</span>(<span class="st">"region:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-8"><a href=""></a><span class="fu">attr</span>(mydata<span class="sc">$</span>region, <span class="st">"labels"</span>)</span>
+<span id="cb9-9"><a href=""></a><span class="fu">cat</span>(<span class="st">"hwkin12:</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-10"><a href=""></a><span class="fu">attr</span>(mydata<span class="sc">$</span>hwkin12, <span class="st">"labels"</span>)</span>
+<span id="cb9-11"><a href=""></a></span>
+<span id="cb9-12"><a href=""></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb9-13"><a href=""></a>mydata <span class="sc">|&gt;</span></span>
+<span id="cb9-14"><a href=""></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(region, hwkin12), haven<span class="sc">::</span>zap_labels)) <span class="sc">|&gt;</span></span>
+<span id="cb9-15"><a href=""></a>  jmv<span class="sc">::</span><span class="fu">descriptives</span>(</span>
+<span id="cb9-16"><a href=""></a>  <span class="at">vars =</span> <span class="fu">c</span>(<span class="st">"famsize"</span>, <span class="st">"region"</span>, <span class="st">"hwkin12"</span>),</span>
+<span id="cb9-17"><a href=""></a>  <span class="at">mode =</span> T,</span>
+<span id="cb9-18"><a href=""></a>  <span class="at">sd =</span> F,</span>
+<span id="cb9-19"><a href=""></a>  <span class="at">min =</span> F,</span>
+<span id="cb9-20"><a href=""></a>  <span class="at">max =</span> F</span>
+<span id="cb9-21"><a href=""></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<details>
+<summary>
+Jamovi procedure
+</summary>
+Exploration -&gt; Descriptives (statistics can be selected under <code>Statistics</code>)
+</details>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p><strong>Famsize</strong> (number of people in the family) is a <strong>continuous</strong> variable, so both the mean (4.69) and median (4.00) are meaningful: a typical family in the sample has about 4 to 4.7 members.</p>
+<p><strong>Region</strong> (1=Northeast, 2=North Central, 3=South, 4=West) is a <strong>nominal</strong> variable — the numeric codes are arbitrary labels. The mean (2.46) and median (2.00) should <strong>not</strong> be interpreted; only the mode (the most common region) would be meaningful. In this case, the most common region is 2 (North Central). <em>Do not say that “most people” are in the North Central region, which implies more than 50% of the data are in the North Central region and is not necessarily true.</em></p>
+<strong>Hwkin12</strong> (weekly homework hours, coded 0=None up to 8=Over 20 hours) is an <strong>ordinal</strong> variable. The median (3.00, corresponding to the “4-6 hours” category) is the appropriate measure of a typical value: (at least) 50% of students in the data spend between 4 and 6 hours per week or less on homework and (at least) 50% spend between 4 and 6 hours per week or more. The mean (3.43) should not be used. The mode can be interpreted as the most common category, which is 2 (“1-3 hours”).
+</details>
+</section></section>
+<section>
+<section id="spread-dispersion" class="title-slide slide level1 center">
+<h1>Spread (dispersion)</h1>
+
+</section>
+<section id="standard-deviation-sd-range-and-interquartile-range-iqr" class="slide level2">
+<h2>standard deviation (SD), range and interquartile range (IQR)</h2>
+<p>Example 1: The following two classes both have an average of 77. Are their performances similar? How would you characterize their differences?</p>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href=""></a>class1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">61</span>, <span class="dv">62</span>, <span class="dv">68</span>, <span class="dv">80</span>, <span class="dv">82</span>, <span class="dv">92</span>, <span class="dv">95</span>, <span class="dv">95</span>, <span class="dv">99</span>)</span>
+<span id="cb10-2"><a href=""></a>class2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">70</span>, <span class="dv">70</span>, <span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">76</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">81</span>, <span class="dv">82</span>, <span class="dv">88</span>)</span>
+<span id="cb10-3"><a href=""></a><span class="fu">cat</span>(<span class="st">"Class 1 values:"</span>, class1, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb10-4"><a href=""></a><span class="fu">cat</span>(<span class="st">"Mean:"</span>, <span class="fu">mean</span>(class1),</span>
+<span id="cb10-5"><a href=""></a>  <span class="st">"SD:"</span>, <span class="fu">sd</span>(class1),</span>
+<span id="cb10-6"><a href=""></a>  <span class="st">"Variance:"</span>, <span class="fu">var</span>(class1),</span>
+<span id="cb10-7"><a href=""></a>  <span class="st">"IQR:"</span>, <span class="fu">IQR</span>(class1), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb10-8"><a href=""></a><span class="fu">cat</span>(<span class="st">"Class 2 values:"</span>, class2, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb10-9"><a href=""></a><span class="fu">cat</span>(<span class="st">"Mean:"</span>, <span class="fu">mean</span>(class2),</span>
+<span id="cb10-10"><a href=""></a>  <span class="st">"SD:"</span>, <span class="fu">sd</span>(class2),</span>
+<span id="cb10-11"><a href=""></a>  <span class="st">"Variance:"</span>, <span class="fu">var</span>(class2),</span>
+<span id="cb10-12"><a href=""></a>  <span class="st">"IQR:"</span>, <span class="fu">IQR</span>(class2), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>Class 1 values: 35 61 62 68 80 82 92 95 95 99 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean: 76.9 SD: 20.3 Variance: 413 IQR: 30.8 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Class 2 values: 70 70 72 75 76 77 79 81 82 88 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Mean: 77 SD: 5.72 Variance: 32.7 IQR: 7.75 </code></pre>
+</div>
+</div>
+<ul>
+<li><p><strong>standard deviation</strong> measures the average distance of each data point from the mean (<strong>variance</strong> is the square of the standard deviation)</p></li>
+<li><p><strong>interquartile range (IQR)</strong> measures the range within which the middle 50% of the data lie; <strong>range</strong> measures the difference between the maximum and minimum values</p></li>
+</ul>
+<p>Example 2: San Francisco and Washington D.C. has the <a href="https://en.wikipedia.org/wiki/List_of_cities_by_temperature" target="_blank">same annual average temperature</a> of 14.6C/58.2F, however, their temperature distributions throughout the year are quite different.</p>
+<p>Example 3: <a href="https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm" target="_blank">Eruption predictions of the geysers at Yellowstone National Park</a>; the Old faithful geyser is famously predictable due to <strong>consistent</strong> historical waiting times.</p>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p>Although both classes average 77, Class 1 has SD = 20.32 (variance = 412.99, IQR = 30.75, range = 64) while Class 2 has SD = 5.72 (variance = 32.67, IQR = 7.75, range = 18). Class 1’s scores are far more spread out — some students scored very low (35) and some very high (99) — while Class 2’s scores are tightly clustered around 77. So despite the identical average, the two classes performed very differently: Class 1 is much less consistent, or more homogeneous, than Class 2. We can say that Class 2 has more variation, is more diverse, or is more heterogeneous, than Class 1.</p>
+<p>San Francisco and Washington D.C. share the same annual average temperature, but San Francisco’s temperature is far more <strong>consistent</strong> year-round (small SD), while D.C. has hot summers and cold winters (large SD) — the same mean can hide very different spreads.</p>
+Old Faithful’s waiting times between eruptions have a small SD/consistent pattern, which is exactly why predictions of the next eruption are reliable.
+</details>
+</section>
+<section id="writing-a-thorough-statistical-interpretation" class="slide level2 scrollable">
+<h2>Writing a thorough statistical interpretation</h2>
+<p>A thorough statistical interpretation should include:</p>
+<ol type="1">
+<li><p>name(s) of relevant statistic(s);</p></li>
+<li><p>values(s) of relevant statistics;</p></li>
+<li><p>an interpretation <strong>in context</strong>;</p></li>
+<li><p>a description of <strong>who/what</strong> the conclusion is valid for;</p></li>
+<li><p>if applicable, a note on any other supporting or contradictory statistics.</p></li>
+</ol>
+<p>Example: (NELS dataset) what’s a <em>typical</em> math achievement score? Also, as a review, explain how the range and IQR values are calculated.</p>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href=""></a><span class="fu">library</span>(jmv)</span>
+<span id="cb15-2"><a href=""></a><span class="fu">library</span>(haven)</span>
+<span id="cb15-3"><a href=""></a>mydata <span class="ot">&lt;-</span> <span class="fu">read_sav</span>(<span class="st">"../../../../dataset/NELS.sav"</span>)</span>
+<span id="cb15-4"><a href=""></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">4</span>)</span>
+<span id="cb15-5"><a href=""></a>jmv<span class="sc">::</span><span class="fu">descriptives</span>(</span>
+<span id="cb15-6"><a href=""></a>  <span class="at">data =</span> mydata,</span>
+<span id="cb15-7"><a href=""></a>  <span class="at">vars =</span> <span class="st">"achmat08"</span>,</span>
+<span id="cb15-8"><a href=""></a>  <span class="at">mode =</span> T,</span>
+<span id="cb15-9"><a href=""></a>  <span class="at">iqr =</span> T,</span>
+<span id="cb15-10"><a href=""></a>  <span class="at">range =</span> T,</span>
+<span id="cb15-11"><a href=""></a>  <span class="at">min =</span> T,</span>
+<span id="cb15-12"><a href=""></a>  <span class="at">max =</span> T,</span>
+<span id="cb15-13"><a href=""></a>  <span class="at">pcEqGr =</span> T</span>
+<span id="cb15-14"><a href=""></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ DESCRIPTIVES
+
+ Descriptives                       
+ ────────────────────────────────── 
+                         achmat08   
+ ────────────────────────────────── 
+   N                          500   
+   Missing                      0   
+   Mean                     56.59   
+   Median                   56.18   
+   Mode                     77.20   
+   Standard deviation       9.340   
+   IQR                      14.31   
+   Range                    40.59   
+   Minimum                  36.61   
+   Maximum                  77.20   
+   25th percentile          49.43   
+   50th percentile          56.18   
+   75th percentile          63.74   
+ ────────────────────────────────── </code></pre>
+</div>
+</div>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p>For students in the NELS dataset, a typical math achievement score is about 56 (median=56.18, mean=56.59).</p>
+Range = maximum − minimum = 77.20 − 36.61 = 40.59. IQR = 75th percentile − 25th percentile = 63.74 − 49.43 = 14.31. The IQR is much smaller than the range because it excludes the most extreme 25% of scores on each end, so it is less affected by any unusually high or low scorers.
+</details>
+</section></section>
+<section>
+<section id="skewness-and-shape-of-distribution" class="title-slide slide level1 center">
+<h1>Skewness and shape of distribution</h1>
+
+</section>
+<section id="tail-values-and-skewness" class="slide level2 nostretch">
+<h2>Tail values and skewness</h2>
+<p>Example: suppose these are histograms of exam grades for three classes. How are the three classes different?</p>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb17-2"><a href=""></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb17-3"><a href=""></a></span>
+<span id="cb17-4"><a href=""></a>symmetric    <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">5</span>)</span>
+<span id="cb17-5"><a href=""></a>left_skewed  <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(n, <span class="at">shape1 =</span> <span class="dv">20</span>, <span class="at">shape2 =</span> <span class="dv">2</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb17-6"><a href=""></a>left_skewed  <span class="ot">&lt;-</span> left_skewed <span class="sc">-</span> <span class="fu">mean</span>(left_skewed) <span class="sc">+</span> <span class="dv">70</span></span>
+<span id="cb17-7"><a href=""></a>right_skewed <span class="ot">&lt;-</span> <span class="fu">rbeta</span>(n, <span class="at">shape1 =</span> <span class="dv">2</span>, <span class="at">shape2 =</span> <span class="dv">20</span>) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb17-8"><a href=""></a>right_skewed <span class="ot">&lt;-</span> right_skewed <span class="sc">-</span> <span class="fu">mean</span>(right_skewed) <span class="sc">+</span> <span class="dv">70</span></span>
+<span id="cb17-9"><a href=""></a></span>
+<span id="cb17-10"><a href=""></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
+<span id="cb17-11"><a href=""></a><span class="fu">hist</span>(symmetric, <span class="at">col =</span> <span class="st">"lightblue"</span>, <span class="at">breaks =</span> <span class="dv">30</span>, <span class="at">main=</span><span class="cn">NA</span>, <span class="at">xlab=</span><span class="cn">NA</span>, <span class="at">ylab=</span><span class="cn">NA</span>)</span>
+<span id="cb17-12"><a href=""></a><span class="fu">hist</span>(left_skewed, <span class="at">col =</span> <span class="st">"lightgreen"</span>, <span class="at">breaks =</span> <span class="dv">30</span>, <span class="at">main=</span><span class="cn">NA</span>, <span class="at">xlab=</span><span class="cn">NA</span>, <span class="at">ylab=</span><span class="cn">NA</span>)</span>
+<span id="cb17-13"><a href=""></a><span class="fu">hist</span>(right_skewed, <span class="at">col =</span> <span class="st">"lightcoral"</span>, <span class="at">breaks =</span> <span class="dv">30</span>, <span class="at">main=</span><span class="cn">NA</span>, <span class="at">xlab=</span><span class="cn">NA</span>, <span class="at">ylab=</span><span class="cn">NA</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="chapter_3_slide_files/figure-revealjs/unnamed-chunk-5-1.png" style="width:120.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><p>Symmetric</p></li>
+<li><p>Tail values</p></li>
+<li><p>Left skewed or negative skewed</p></li>
+<li><p>Right skewed or positive skewed</p></li>
+</ul>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p><strong>Symmetric</strong>: the left and right halves of the distribution mirror each other; mean ≈ median.</p>
+<p><strong>Tail values</strong>: the thinner, more spread-out side of a distribution; they represent low frequency, extreme values.</p>
+<p><strong>Left skewed (negative skew)</strong>: the tail is on the left (histogram in the middle)</p>
+<strong>Right skewed (positive skew)</strong>: the tail is on the right (histogram on the right)
+</details>
+</section>
+<section id="outliers" class="slide level2 nostretch">
+<h2>Outliers</h2>
+<p>We can similarly tell skewness from boxplots</p>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href=""></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
+<span id="cb18-2"><a href=""></a><span class="fu">boxplot</span>(symmetric, <span class="at">col =</span> <span class="st">"lightblue"</span>, <span class="at">main=</span><span class="cn">NA</span>, <span class="at">xlab=</span><span class="cn">NA</span>, <span class="at">ylab=</span><span class="cn">NA</span>)</span>
+<span id="cb18-3"><a href=""></a><span class="fu">boxplot</span>(left_skewed, <span class="at">col =</span> <span class="st">"lightgreen"</span>, <span class="at">main=</span><span class="cn">NA</span>, <span class="at">xlab=</span><span class="cn">NA</span>, <span class="at">ylab=</span><span class="cn">NA</span>)</span>
+<span id="cb18-4"><a href=""></a><span class="fu">boxplot</span>(right_skewed, <span class="at">col =</span> <span class="st">"lightcoral"</span>, <span class="at">main=</span><span class="cn">NA</span>, <span class="at">xlab=</span><span class="cn">NA</span>, <span class="at">ylab=</span><span class="cn">NA</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="chapter_3_slide_files/figure-revealjs/unnamed-chunk-6-1.png" style="width:120.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Recall: <em>extremely</em> unusual values on the tail are called outliers. Outliers are very useful for deciding the skewness of the distribution.</p>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p>For a symmetric distribution, the median line sits near the center of the box and the two whiskers are roughly equal in length. For a right-skewed distribution, the upper whisker is longer (and/or more outliers appear above the box). For a left-skewed distribution, the lower whisker is longer (and/or more outliers appear below the box).</p>
+If the outliers are small values (left tail), the distribution is left-skewed. If the outliers are large values (right tail), the distribution is right-skewed.
+</details>
+</section>
+<section id="skewness-ratio" class="slide level2">
+<h2>Skewness ratio</h2>
+<p>Instead of histograms and boxplots, we can also use a statistic called the <strong>skewness ratio</strong>.</p>
+<details>
+<summary>
+R code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href=""></a><span class="fu">library</span>(jmv)</span>
+<span id="cb19-2"><a href=""></a><span class="fu">library</span>(haven)</span>
+<span id="cb19-3"><a href=""></a>mydata <span class="ot">&lt;-</span> <span class="fu">read_sav</span>(<span class="st">"../../../../dataset/NELS.sav"</span>)</span>
+<span id="cb19-4"><a href=""></a><span class="fu">options</span>(<span class="at">digits =</span> <span class="dv">4</span>)</span>
+<span id="cb19-5"><a href=""></a>jmv<span class="sc">::</span><span class="fu">descriptives</span>(</span>
+<span id="cb19-6"><a href=""></a>  <span class="at">data =</span> mydata,</span>
+<span id="cb19-7"><a href=""></a>  <span class="at">vars =</span> <span class="st">"achmat08"</span>,</span>
+<span id="cb19-8"><a href=""></a>  <span class="at">skew =</span> T</span>
+<span id="cb19-9"><a href=""></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ DESCRIPTIVES
+
+ Descriptives                        
+ ─────────────────────────────────── 
+                          achmat08   
+ ─────────────────────────────────── 
+   N                           500   
+   Missing                       0   
+   Mean                      56.59   
+   Median                    56.18   
+   Standard deviation        9.340   
+   Minimum                   36.61   
+   Maximum                   77.20   
+   Skewness                 0.1137   
+   Std. error skewness      0.1092   
+ ─────────────────────────────────── </code></pre>
+</div>
+</div>
+<details>
+<summary>
+Jamovi procedure
+</summary>
+Exploration -&gt; Descriptives (check <code>Skewness</code> under <code>Statistics</code> - <code>Distribution</code>)
+</details>
+<p>Skewness ratio formula:</p>
+<p>Direction of the skewness:</p>
+<p>Severity of the skewness:</p>
+<details>
+<summary>
+Lecture notes and summary
+</summary>
+<p><strong>Skewness ratio formula</strong>: skewness ratio = skewness ÷ standard error of skewness.</p>
+<p><strong>Direction</strong>: a positive skewness value indicates right (positive) skew; a negative value indicates left (negative) skew.</p>
+<p><strong>Severity</strong>: as a rule of thumb, a skewness ratio with absolute value less than about 2 indicates a roughly symmetric distribution; a value greater than 2 indicates severe right skew and a value less than -2 indicates severe left skew. The larger the absolute value, the more skewed the distribution.</p>
+For <code>achmat08</code>: skewness = 0.114, SE of skewness = 0.109, so the skewness ratio ≈ 0.114 / 0.109 ≈ 1.04. Since |1.04| &lt; 2, <code>achmat08</code> is considered roughly symmetric (only very slightly right skewed).
+</details>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<p>Use the appropriate statistic to describe properties of a distribution</p>
+<style>
+.summary-table-na {
+  background-image: repeating-linear-gradient(45deg, #6ca0dc, #6ca0dc 2px, transparent 2px, transparent 10px);
+}
+</style>
+
+<table class="caption-top" style="width:100%; text-align:center; border-collapse: collapse;">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="border: 1px solid black; padding: 8px">Level of measurement of the variable</th>
+<th data-quarto-table-cell-role="th" style="border: 1px solid black; padding: 8px">Location<br>
+<span class="small">(average/typical value, central tendency)</span></th>
+<th data-quarto-table-cell-role="th" style="border: 1px solid black; padding: 8px">Spread<br>
+<span class="small">(variability, consistency, dispersion)</span></th>
+<th data-quarto-table-cell-role="th" style="border: 1px solid black; padding: 8px">Shape<br>
+<span class="small">(symmetric or skewed; outliers, modality)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="border: 1px solid black; padding: 8px"><strong>NOMINAL</strong></td>
+<td style="border: 1px solid black; padding: 8px">mode</td>
+<td class="summary-table-na" style="border: 1px solid black; padding: 8px"></td>
+<td class="summary-table-na" style="border: 1px solid black; padding: 8px"></td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid black; padding: 8px"><strong>ORDINAL</strong></td>
+<td style="border: 1px solid black; padding: 8px">median</td>
+<td style="border: 1px solid black; padding: 8px">IQR</td>
+<td class="summary-table-na" style="border: 1px solid black; padding: 8px"></td>
+</tr>
+<tr class="odd">
+<td style="border: 1px solid black; padding: 8px"><strong>SCALE</strong></td>
+<td style="border: 1px solid black; padding: 8px">median (mean)</td>
+<td style="border: 1px solid black; padding: 8px">IQR</td>
+<td style="border: 1px solid black; padding: 8px">skewness ratio</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="additional-topic-1-modality" class="slide level2">
+<h2>Additional topic 1: modality</h2>
+<p>Using a histogram, we can see how many “bumps” or “modes” the distribution has.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="chapter_3_slide_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+<details>
+<summary>
+Show code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href=""></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb21-2"><a href=""></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb21-3"><a href=""></a></span>
+<span id="cb21-4"><a href=""></a>unimodal <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">8</span>)</span>
+<span id="cb21-5"><a href=""></a>bimodal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(n <span class="sc">/</span> <span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">35</span>, <span class="at">sd =</span> <span class="dv">4</span>),</span>
+<span id="cb21-6"><a href=""></a>             <span class="fu">rnorm</span>(n <span class="sc">/</span> <span class="dv">2</span>, <span class="at">mean =</span> <span class="dv">65</span>, <span class="at">sd =</span> <span class="dv">5</span>))</span>
+<span id="cb21-7"><a href=""></a>multimodal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(n <span class="sc">/</span> <span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">25</span>, <span class="at">sd =</span> <span class="dv">4</span>),</span>
+<span id="cb21-8"><a href=""></a>                <span class="fu">rnorm</span>(n <span class="sc">/</span> <span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">50</span>, <span class="at">sd =</span> <span class="dv">5</span>),</span>
+<span id="cb21-9"><a href=""></a>                <span class="fu">rnorm</span>(n <span class="sc">/</span> <span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">75</span>, <span class="at">sd =</span> <span class="dv">6</span>))</span>
+<span id="cb21-10"><a href=""></a>uniform <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, <span class="at">min =</span> <span class="dv">20</span>, <span class="at">max =</span> <span class="dv">80</span>)</span>
+<span id="cb21-11"><a href=""></a></span>
+<span id="cb21-12"><a href=""></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb21-13"><a href=""></a><span class="fu">hist</span>(unimodal, <span class="at">main =</span> <span class="st">"Unimodal"</span>, <span class="at">col =</span> <span class="st">"lightblue"</span>, <span class="at">xlab =</span> <span class="cn">NA</span>)</span>
+<span id="cb21-14"><a href=""></a><span class="fu">hist</span>(bimodal, <span class="at">main =</span> <span class="st">"Bimodal"</span>, <span class="at">col =</span> <span class="st">"lightgreen"</span>, <span class="at">xlab =</span> <span class="cn">NA</span>)</span>
+<span id="cb21-15"><a href=""></a><span class="fu">hist</span>(multimodal, <span class="at">main =</span> <span class="st">"Multimodal"</span>, <span class="at">col =</span> <span class="st">"lightcoral"</span>, <span class="at">xlab =</span> <span class="cn">NA</span>)</span>
+<span id="cb21-16"><a href=""></a><span class="fu">hist</span>(uniform, <span class="at">main =</span> <span class="st">"Uniform"</span>, <span class="at">col =</span> <span class="st">"lightgoldenrod"</span>, <span class="at">xlab =</span> <span class="cn">NA</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<p>Example 1: <a href="https://www.nytimes.com/interactive/2018/08/04/upshot/up-birth-age-gap.html" target="_blank">At what age do women first become mothers?</a></p>
+<p><img data-src="L3-age.png"></p>
+<blockquote>
+<p>The age distribution of women at the time of their first childbirth in 2016 shows a bimodal pattern, with peaks around the early 20s and early 30s. It signals <strong>two clusters</strong>: two groups of women who are very different in terms of age at first childbirth. The article notes that this is highly correlated with location (i.e., urban vs.&nbsp;rural). For bimodal distributions like this, statistics like the mean or median can be insufficient and even misleading (e.g., we should not simply conclude that “women are giving birth at around 26 years old on average” - the median/average value likely falls between the two peaks and does not accurately represent either group of women).</p>
+</blockquote>
+<p>Example 2: <a href="https://www.nps.gov/features/yell/ofvec/exhibits/eruption/prediction/predict7.htm" target="_blank">Old faithful Geyser</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="chapter_3_slide_files/figure-revealjs/unnamed-chunk-9-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<details>
+<summary>
+Show code (optional)
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href=""></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb23-2"><a href=""></a><span class="fu">hist</span>(faithful<span class="sc">$</span>waiting,</span>
+<span id="cb23-3"><a href=""></a>  <span class="at">main =</span> <span class="st">"Waiting time"</span>,</span>
+<span id="cb23-4"><a href=""></a>  <span class="at">xlab =</span> <span class="st">"Minutes between eruptions"</span>,</span>
+<span id="cb23-5"><a href=""></a>  <span class="at">col =</span> <span class="st">"lightblue"</span>)</span>
+<span id="cb23-6"><a href=""></a><span class="fu">hist</span>(faithful<span class="sc">$</span>eruptions,</span>
+<span id="cb23-7"><a href=""></a>  <span class="at">main =</span> <span class="st">"Eruption duration"</span>,</span>
+<span id="cb23-8"><a href=""></a>  <span class="at">xlab =</span> <span class="st">"Minutes"</span>,</span>
+<span id="cb23-9"><a href=""></a>  <span class="at">col =</span> <span class="st">"lightcoral"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<blockquote>
+<p>These two histograms are generated using historical data of the Old Faithful Geyser at the Yellowstone National Park. Both are bimodal. The median waiting time is 76 minutes, and the median eruption duration is 4 minutes. These statistics alone do not accurately represent “typical” waiting times and eruption durations.</p>
+</blockquote>
+</section>
+<section id="additional-topic-2-effect-of-outliers" class="slide level2">
+<h2>Additional topic 2: effect of outliers</h2>
+<p>Recall, we can use outliers to determine the skewness of a distribution:</p>
+<pre><code>- Large outliers → right skewed
+
+- Small outliers → left skewed</code></pre>
+<p>Simple example: number of hours slept yesterday</p>
+<p>
+Without outlier: 5, 6, 7, 7, 7, 8, 9
+</p>
+<ul>
+<li><p>Median: 7</p></li>
+<li><p>Mean: 7</p></li>
+<li><p>IQR: 2</p></li>
+<li><p>Range: 4</p></li>
+</ul>
+<p>
+With outlier: 5, 6, 7, 7, 7, 8, <strong>20</strong>
+</p>
+<ul>
+<li><p>Median: 7 (not affected by the outlier of 20)</p></li>
+<li><p>Mean: 8.57 (greatly affected by the outlier; we should not conclude that students “typically” sleep for 8.57 hours)</p></li>
+<li><p>IQR: 2 (not affected by the outlier of 20)</p></li>
+<li><p>Range: 15 (greatly affected by the outlier)</p></li>
+</ul>
+<p>General pattern:</p>
+<ul>
+<li><p>Symmetric distribution: mean ≈ median</p></li>
+<li><p>Right (or positive) skewed: mean &gt;&gt; median</p></li>
+<li><p>Left (or negative) skewed: mean &lt;&lt; median</p></li>
+</ul>
+<p>When you look for a “typical” value of a numeric variable, should you use mean or median? Median is “safer” to use because it is more robust to outliers and extreme skewness.</p>
+<ul>
+<li>Example 1: <a href="https://www.nytimes.com/2022/06/09/realestate/manhattan-rent-nyc.html?searchResultPosition=1" target="_blank">How much does it typically cost to rent in Manhattan?</a></li>
+</ul>
+<blockquote>
+<p>Mean is much higher than the median for rental prices in Manhattan; the article draws its main conclusion using the median, as it should.</p>
+</blockquote>
+<ul>
+<li>Example 2: <a href="https://data.bls.gov/oes/#/area/0000000/2025" target="_blank">Occupational wage statistics</a></li>
+</ul>
+<blockquote>
+<p>In general, median wage is lower than the mean wage across occupations; the median is a better representation of a “typical” wage.</p>
+</blockquote>
+<ul>
+<li>Example 3: <a href="https://www.reddit.com/r/antiMLM/wiki/incomedisclosures/" target="_blank">Income disclosures in MLM</a></li>
+</ul>
+<blockquote>
+<p>Many <a href="https://en.wikipedia.org/wiki/Multi-level_marketing" target="_blank">Multi-level marketing (MLM)</a> companies quote the average earning to present a deceptive picture of typical participant earnings; the median is a more accurate representation.</p>
+</blockquote>
+<!--
+
+## Additional topics from Chapter 3
+
+Boxplots are only based on five numbers
+
+Should not solely rely on boxplots to determine the shape of a distribution
+
+## 1. Limitations of boxplots
+
+Boxplots are *only based on five numbers*
+
+Should not solely rely on boxplots to determine the shape of a distribution
+
+## 2. Summary statistics for dichotomous variables
+
+Example: Do you own a cat?
+
+Yes = 1; No = 0.
+
+Mean:
+
+Median:
+
+Mode:
+
+
+
+## Summary
+
+Use the appropriate statistic to describe properties of a distribution
+
+| Level of measurement of the variable | Location (average/typical value, central tendency) | Spread (variability, consistency, dispersion) | Shape (symmetric or skewed; outliers, modality) |
+|---|---|---|---|
+| NOMINAL | mode |  |  |
+| ORDINAL | median | IQR (range) |  |
+| SCALE | median (mean) | IQR (range) | skewness ratio (histogram) |
+
+## Exercise
+
+(Combined Class NYC Apartments dataset) We want to compare the distribution of square footage (SQFT) of NYC apartments by TYPE (coops vs condos). Explain and support your answer with the value(s) of at least one appropriate statistic.
+
+a) Is the distribution of square footage more skewed for condos or for coops in the dataset?
+
+Skewness ratio: Condo: 4.613 / 0.2 = 23.065; Coop: 7.803 / 0.236 = 33.178. Both are severely right skewed, but coops are more skewed.
+
+b) Among apartments in the data set, which type of apartment typically has more square feet, condos or coops?
+
+Median: Condo: 1150; Coop: 975. Condos typically have more square feet. Use the median instead of the mean due to extreme skewness.
+
+c) Among apartments in the data set, which type of apartment has the more homogeneous square footage, condos or coops?
+
+IQR: Condo: 732; Coop: 470. Coops have more homogeneous square footage. Range is affected by outliers, so should not be used.
+
+-->
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="chapter_3_slide_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="chapter_3_slide_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': true,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
