@@ -1,5 +1,5 @@
 ---
-title: "STAT117 - Introduction to Statistics"
+title: "STAT117 Introduction to Statistics: Spring 2027"
 ---
 
 Welcome to the course site of STAT117 - Introduction to Statistics. Use the sidebar to navigate within this course.

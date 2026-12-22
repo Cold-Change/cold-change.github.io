@@ -1,0 +1,5 @@
+---
+title: Teaching
+---
+
+- [STAT117 Introduction to Statistics: Spring 2027](STAT117/index.qmd)
