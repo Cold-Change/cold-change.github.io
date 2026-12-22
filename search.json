@@ -1327,10 +1327,38 @@
     "text": "Welcome to the course site of STAT117 - Introduction to Statistics. Use the sidebar to navigate within this course.\nDescription. Introduces statistics needed for data analysis and to understand statistical content in the media. Uses a widely-used software application for statistics. May include graphical and tabular presentation of data, measures of central tendency, dispersion, and shape, linear transformations of data, correlation, regression, basic probability, and the normal probability model, sampling, hypothesis testing t-tests, and one-way analysis of variance."
   },
   {
+    "objectID": "cv/index.html",
+    "href": "cv/index.html",
+    "title": "CV",
+    "section": "",
+    "text": "Stevens Institute of Technology — M.S. in Software Engineering, May 2026.\nDrew University — B.A. in Psychology and B.S. in Computer Science with Honors, May 2025."
+  },
+  {
+    "objectID": "cv/index.html#education",
+    "href": "cv/index.html#education",
+    "title": "CV",
+    "section": "",
+    "text": "Stevens Institute of Technology — M.S. in Software Engineering, May 2026.\nDrew University — B.A. in Psychology and B.S. in Computer Science with Honors, May 2025."
+  },
+  {
+    "objectID": "cv/index.html#teaching-experience",
+    "href": "cv/index.html#teaching-experience",
+    "title": "CV",
+    "section": "Teaching experience",
+    "text": "Teaching experience\n\nAcademic Tutor, Drew University (August 2022–May 2025). Tutored students in introductory statistics, introductory Python, and other computer science courses.\nEmbedded Learning Fellow, Drew University (Fall 2022). Provided teaching assistance in statistics, helped students use course software, graded assignments, and proctored exams."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jared Simonetti",
+    "section": "",
+    "text": "I earned a B.A. in Psychology and a B.S. in Computer Science with Honors from Drew University and an M.S. in Software Engineering from Stevens Institute of Technology. At Drew, I tutored students in statistics and computer science. As an Embedded Learning Fellow, I provided teaching assistance in statistics."
+  },
+  {
     "objectID": "teaching/index.html",
     "href": "teaching/index.html",
     "title": "Teaching",
     "section": "",
-    "text": "STAT117 Introduction to Statistics: Spring 2027"
+    "text": "STAT117 Introduction to Statistics: Spring 2027\n\nAt Drew University, I tutored students in introductory statistics, introductory Python, and other computer science courses. I helped students work through coursework and develop study strategies. As an Embedded Learning Fellow, I provided teaching assistance in statistics, helped students use course software, graded assignments, and proctored exams."
   }
 ]
