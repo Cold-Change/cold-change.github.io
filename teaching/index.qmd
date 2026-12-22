@@ -3,3 +3,5 @@ title: Teaching
 ---
 
 - [STAT117 Introduction to Statistics: Spring 2027](STAT117/index.qmd)
+
+At Drew University, I tutored students in introductory statistics, introductory Python, and other computer science courses. I helped students work through coursework and develop study strategies. As an Embedded Learning Fellow, I provided teaching assistance in statistics, helped students use course software, graded assignments, and proctored exams.

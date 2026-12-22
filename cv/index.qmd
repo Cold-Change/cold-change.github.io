@@ -1,3 +1,13 @@
 ---
 title: CV
 ---
+
+## Education
+
+- **Stevens Institute of Technology** — M.S. in Software Engineering, May 2026.
+- **Drew University** — B.A. in Psychology and B.S. in Computer Science with Honors, May 2025.
+
+## Teaching experience
+
+- **Academic Tutor, Drew University** (August 2022–May 2025). Tutored students in introductory statistics, introductory Python, and other computer science courses.
+- **Embedded Learning Fellow, Drew University** (Fall 2022). Provided teaching assistance in statistics, helped students use course software, graded assignments, and proctored exams.
