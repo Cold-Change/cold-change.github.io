@@ -1,0 +1,22 @@
+---
+title: "Week 10"
+format: html
+---
+
+## Overview
+
+- Nov 3 (Tuesday): in-person **Exam 2**
+- Nov 5 (Thursday): asynchronous lecture, no quiz
+
+
+## Tuesday, Nov 3
+
+In-person **Exam 2**.
+
+## Thursday, Nov 5 (asynchronous)
+
+1. Do the two examples (Nursey, Computer) on slide page 17 and 18 from [Chapter 6](../../course_documents/all_lectures/chapter_6_slide.html).  The steps are identical to the continuous predictor case.  The only difference is in the interpretations of the slope and intercept.  Try the example first and use the provided solutions to get a sense of how to interpret the slope and intercept.
+
+2. Go over [Chapter 7](../../course_documents/all_lectures/chapter_7_slide.html) slides.  This is a very short and easy chapter.  There is also only one question in [Chapter 7 homework](../../course_documents/homework/chapter_7.qmd).
+
+3. Watch this very well-made [video](https://www.youtube.com/watch?v=zeJD6dqJ5lo) on normal distribution and the central limit theorem.  We will go over many of the concepts mentioned here in upcoming Chapters 8 and 9.  You could skip the section between 16 min to 25 min.

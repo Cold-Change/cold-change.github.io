@@ -1,0 +1,194 @@
+---
+title: "Chapter 13: Analysis of Variance (ANOVA)"
+subtitle: "STAT117: Introduction to Statistics"
+format:
+  revealjs:
+    width: 1050
+    height: 1050
+    margin: 0
+    theme: default
+    slide-number: true
+    transition: fade
+    toc: false
+    self-contained: false
+    smaller: false
+    scrollable: true
+    auto-stretch: false
+    chalkboard:
+      buttons: true
+    template-partials:
+      - title-slide.html
+editor_options:
+  chunk_output_type: inline
+---
+
+
+## Descriptive and inferential statistics
+
+**Among participants in the NELS dataset:**   Is there a relationship between socioeconomic status (`SES`) and types of high school programs (`HSPROG`: rigorous academic (R), academic (A), some vocational(V), other (O))? 
+
+<br>
+<br>
+<br>
+<br>
+
+Is the mean difference of `SES` between **Academic** and **Vocational** schools due to random chance? Can we generalize this difference to the population?
+
+
+
+
+
+## ANOVA: overview
+
+(One-way) Analysis of Variance (ANOVA) is a generalization of the independent samples t-test.  Instead of comparing **two** independent groups, we can compare **more than two** independent groups.
+
+Example: **Among students in the United States:** do students in different types of high school programs (`HSPROG`) have different socioeconomic status (`SES`), on average? 
+
+> Jamovi procedure: Analyses -> ANOVA -> One-way ANOVA -> Put `SES` in the Dependent Variables box and `HSPROG` in the Grouping Variable box.
+
+> Equal variance: Under Assumption Checks, check "Homogeneity test"; if Levene's p-value is greater than 0.05, we assume equal variances; if it is less than 0.05, we do NOT assume equal variance.  Change the test under "Variances" accordingly!
+
+> Normality: Under Additional statistics, check "Descriptives table," which shows the sample sizes for each group; it also shows the sample means for each group.
+
+
+## Assumptions
+
+- Equal variance: does the population distribution of `SES` have the same level of spread (i.e., variance) across the four different high school programs (`HSPROG`)?
+
+> In this case, since Levene's p-value is 0.053 (greater than 0.05), we assume equal variances.
+
+
+- Normality: does the population distribution of `SES` follow a normal distribution within each of the four high school programs (`HSPROG`)?
+
+> Intuitively, SES might be right-skewed (can check using a Normality test); but if the sample sizes for EACH group are reasonably large, the ANOVA is robust to moderate deviations from normality. In this case, since the sample sizes are large enough (149, 279, 43, 29), normality is not an issue.  (29 is below 30, but it is still reasonably close.)
+
+
+## Hypotheses and conclusion
+
+- Hypothesis
+
+<br>
+<br>
+<br>
+<br>
+
+
+- P-value and conclusion
+
+<br>
+<br>
+<br>
+<br>
+
+> Note: ANOVA is a F test, which does not have one-sided or two-sided alternatives.
+
+## Effect size and post hoc test
+
+Since the result is statistically significant (i.e., small p-value) and we have concluded that there is **some** difference between the four types of high school programs, we ask the following two questions:
+
+
+1: **Where** is the difference? (i.e., the average SES is different between WHICH programs?)
+
+<br>
+<br>
+<br>
+
+2: **How big** is the difference? (i.e.,  Are the high school programs very different, or just slightly different, in terms of SES?  Another way to ask: how much of the variation in SES can be explained by the type of high school program?)
+
+<br>
+<br>
+<br>
+
+
+## 1. Post-Hoc Test
+
+> Jamovi procedure: under Post-Hoc Test: choose either Games-Howell or Tukey, depending on whether you assume equal variances or not.
+
+> (Optional) Select "Flag significant comparisons."
+
+> (Optional but highly recommended) Select Descriptives Plots under Additional Statistics.
+
+
+<details>
+<summary>show table</summary>
+
+<div style="zoom: 0.6;">
+
+|                     |                  | Rigorous Academic | Academic | Some Vocational | Other |
+|:--------------------|:-----------------|------------------:|---------:|----------------:|------:|
+| Rigorous Academic  | Mean difference  |                 - |     0.20 |            3.19* |  1.53 |
+|                     | p-value          |                 - |     .992 |            .039 |  .694 |
+| Academic           | Mean difference  |                   |        - |            2.99* |  1.33 |
+|                     | p-value          |                   |        - |            .041 |  .755 |
+| Some Vocational    | Mean difference  |                   |          |               - | -1.66 |
+|                     | p-value          |                   |          |               - |  .748 |
+| Other              | Mean difference  |                   |          |                 |     - |
+|                     | p-value          |                   |          |                 |     - |
+
+: Tukey Post-Hoc Test - ses {#tbl-tukey-post-hoc-ses}
+
+</div>
+
+<em>Note.</em> * p &lt; .05, ** p &lt; .01, *** p &lt; .001
+
+</details>
+
+
+
+## 2. Effect size
+
+Effect size is measured by [eta-squared ($\eta²$) or multiple R-squared ($R²$)]{style="color: red;"}, which are equivalent in the case of one-way ANOVA.  To obtain this value:
+
+- Option 1: under Analyses -> ANOVA, select ANOVA rather than one-way ANOVA. Put `SES` as the dependent variable and `HSPROG` as the fixed factors, and check eta-squared ($\eta²$) under Effect Size.
+
+- Option 2: In **Rj Editor**, run the following code to obtain multiple R-squared.
+
+```r
+mymodel <- aov(data$ses ~ data$hsprog)
+summary.lm(mymodel)
+```
+
+Interpretation:
+
+<br> 
+
+## 2. Effect size
+
+- Comment: eta-squared ($\eta²$) and multiple R-squared ($R²$) rely on the equal variance assumption. If equal variances are violated, these values can be biased. There are alternative effect size measures (beyond the scope of this class).
+
+- Intuitive example: in the article [Effects of Gene-Lifestyle Interaction on Obesity Among Students](https://www.mdpi.com/2073-4425/15/12/1506), a few significant factors influencing BMI were identified, but they differ in effect size: for example, genetics alone explained 8.3% of the variation in BMI, higher than all of the other significant factors. Frequency of ground coffee consumption explained 5.7% of the variation in BMI.  
+
+
+
+## Exercise
+
+([NBAPlayers2024](../../../../dataset/NBAplayers2024.csv) dataset) Conduct a one-way ANOVA to determine whether the field-goal percentage (`FGPct`) differs by position (`Pos`: PG, SG, SF, PF, and C), among NBA players, on average.
+
+a) Evaluate the normality assumption or indicate why the assumption is not an issue for this analysis.
+
+b) Evaluate the homogeneity of variance assumption.
+
+c) According to the ANOVA results, does the field-goal percentage differ by position among NBA players, on average?
+
+d) Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.
+
+e) Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.
+
+> Comment: if you only care about NBA players in the 2024 NBA season, you don't need to perform this analysis to obtain p-values, as you just need to describe the data (e.g., compare sample means across positions).  This analysis is only relevant if you want to generalize beyond the 2024 season, and beyond the players in the dataset.  In that case, the underlying assumption is that the players in the dataset are representative of the broader population of past and future NBA players.
+
+<details>
+<summary>Show solution</summary>
+
+a) The group sizes are C = 36, PF = 52, PG = 43, SG = 53, SF = 53.  Normality is not an issue.
+
+b) Levene's test indicates unequal variances, $p<.001$. 
+
+c) Because the variances are unequal, use Welch's one-way ANOVA.  Welch's test finds evidence that mean field-goal percentage differs by position, on average. $p<.001$.
+
+
+d) $\eta^2 = 0.421$.  42.1% of the variance in field-goal percentage can be explained by position.  This is a large effect size.
+
+e) Use Games-Howell comparisons. Centers have a higher mean FGPct than each of the other four positions ($p<.001$ for each comparison). Power forwards have a higher mean than PG ($p=.003$), SG ($p=.004$), and SF ($p=.015$). The PG, SG, and SF means do not differ significantly from one another.
+
+</details>
+

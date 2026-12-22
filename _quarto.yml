@@ -1,0 +1,79 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+  - '**/*.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_1_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_2_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_3_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_4_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_5_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_6_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_7_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/chapter_8_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/Chapter_9_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/Chapter_11_slide.qmd'
+  - '!teaching/STAT117/course_documents/all_lectures/Chapter_13_slide.qmd'
+  post-render:
+  - ./render_lecture_slides.sh
+execute:
+  freeze: auto
+website:
+  title: Jared Simonetti
+  navbar:
+    left:
+    - text: CV
+      href: cv/index.html
+    - text: Teaching
+      menu:
+      - text: Overview
+        href: teaching/index.html
+      - text: 'STAT117 Introduction to Statistics: Spring 2027'
+        href: teaching/STAT117/index.html
+  sidebar:
+  - id: stat117
+    contents:
+    - text: Syllabus
+      href: teaching/STAT117/syllabus.html
+    - text: Weeks
+      href: teaching/STAT117/weeks/index.html
+      contents:
+      - text: Week 1
+        href: teaching/STAT117/weeks/week_1/week_1.html
+      - text: Week 2
+        href: teaching/STAT117/weeks/week_2/week_2.html
+      - text: Week 3
+        href: teaching/STAT117/weeks/week_3/week_3.html
+      - text: Week 4
+        href: teaching/STAT117/weeks/week_4/week_4.html
+      - text: Week 5
+        href: teaching/STAT117/weeks/week_5/week_5.html
+      - text: Week 6
+        href: teaching/STAT117/weeks/week_6/week_6.html
+      - text: Week 7
+        href: teaching/STAT117/weeks/week_7/week_7.html
+      - text: Week 8
+        href: teaching/STAT117/weeks/week_8/week_8.html
+      - text: Week 9
+        href: teaching/STAT117/weeks/week_9/week_9.html
+      - text: Week 10
+        href: teaching/STAT117/weeks/week_10/week_10.html
+      - text: Week 11
+        href: teaching/STAT117/weeks/week_11/week_11.html
+      - text: Week 12
+        href: teaching/STAT117/weeks/week_12/week_12.html
+      - text: Week 13
+        href: teaching/STAT117/weeks/week_13/week_13.html
+      - text: Week 14
+        href: teaching/STAT117/weeks/week_14/week_14.html
+      - text: Week 15
+        href: teaching/STAT117/weeks/week_15/week_15.html
+    - text: Course documents
+      href: teaching/STAT117/course_documents/index.html
+    - text: Datasets
+      href: teaching/STAT117/data/index.html
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false

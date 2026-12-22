@@ -1,0 +1,17 @@
+{
+  "hash": "91892073ef92bf2112ed71de9f9e6d50",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Assignment 3: Song Length Transformation\"\nsubtitle: \"Using the Combined Class Song Data dataset\"\nformat: html\n---\n\nThis assignment will guide you through a practice question from Chapter 4 using **Combined Class Song Data**. [Download the dataset](../../data/index.html){target=\"_blank\"} and open it in Jamovi. Submit your answers on Moodle by Thursday's class.\n\n\n## Part 1: Describe the distribution of LENGTH\n\n1. Write down summary statistics for the variable `LENGTH` (length of the song in seconds) that would measure the Location, Spread, and Skewness of the distribution.  \n\n\n2. Generate a histogram of the variable `LENGTH` and describe the shape of the distribution.\n\n\n\n## Part 2: Transformations\n\n1. Suppose I create a new variable `LENGTH_MIN` calculated as `LENGTH_MIN = LENGTH/60` (i.e., length of song in minutes).  Calculate the values of the statistics you wrote down in Part I after the transformation.\n\n\n\n2. Suppose I create a new variable `LENGTH_MIN_II` calculated as `LENGTH_MIN_II = LENGTH/60 + 2`.  Calculate the values of the statistics you wrote down in Part I after the transformation.\n\n<details>\n<summary>Show solution</summary>\n\n**Part 1**\n\n1.\n\t- **Location:** mean = 233 seconds and median = 231 seconds\n\t- **Spread:** standard deviation = 52.1 seconds, IQR = 47 seconds, and range = 418 seconds\n\t- **Skewness ratio:** 2.89 / 0.223 = 12.96 (severe right skew)\n\n\n2. The histogram is **right-skewed**: most songs are concentrated at shorter lengths, with a smaller number of substantially longer songs extending the right tail.\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](assignment_3_files/figure-html/unnamed-chunk-1-1.png){width=672}\n:::\n:::\n\n\n**Part 2**\n\n| Statistic | `LENGTH` | `LENGTH_MIN = LENGTH / 60` | `LENGTH_MIN_II = LENGTH / 60 + 2` |\n|---|---:|---:|---:|\n| Mean | 233 sec | 3.88 min | 5.88 min |\n| Median | 231 sec | 3.84 min | 5.84 min |\n| Standard deviation | 52.1 sec | 0.87 min | 0.87 min |\n| IQR | 47 sec | 0.78 min | 0.78 min |\n| Range | 418 sec | 6.97 min | 6.97 min |\n| Skewness ratio | 12.96 | 12.96 | 12.96 |\n\n</details>",
+    "supporting": [
+      "assignment_3_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

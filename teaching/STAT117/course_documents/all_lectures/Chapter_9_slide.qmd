@@ -1,0 +1,206 @@
+---
+title: "Chapter 9: Central Limit Theorem (using a few examples)"
+subtitle: "STAT117: Introduction to Statistics"
+format:
+  revealjs:
+    width: 1050
+    height: 1050
+    margin: 0
+    theme: default
+    slide-number: true
+    transition: fade
+    toc: false
+    self-contained: false
+    smaller: false
+    scrollable: true
+    auto-stretch: false
+    chalkboard:
+      buttons: true
+    template-partials:
+      - title-slide.html
+    include-in-header:
+      text: |
+        <style>
+        .blank { display: inline-block; min-width: 5em; border-bottom: 2px solid currentColor; }
+        </style>
+editor_options:
+  chunk_output_type: inline
+---
+
+
+## Introduction
+
+**Important concepts for later chapters**
+
+- Population
+
+- Population parameter / truth
+  - Population mean
+  - Population standard deviation
+
+- Random sample
+
+- Sample statistics / data
+  - Sample mean
+  - Sample standard deviation
+
+<br>
+
+[Key result of the Central Limit Theorem]{style="color:green;"}
+
+[(Under some assumptions) []{.blank} follows a []{.blank} distribution.]{style="color:green;"}
+
+
+## Weird dice example
+
+Review: if a score follows a normal distribution with mean = 2.24 and SD = 1.39, what is the probability that a randomly selected person has a score of 2 or lower?
+
+<br>
+
+Now, suppose you roll a **biased** dice that has the following probabilities:
+
+![](dice.png){.nostretch fig-align="left" width=70%}
+
+1. What is probability that you roll a 2 or smaller?
+
+2. If you roll the dice **10 times** and calculate the mean of these 10 rolls, what is the probability that the mean of 10 rolls is 2 or smaller? [(Note: equivalently, this is the probability that the **sum** of 10 rolls is 20 or smaller.)]{style="color:green;"}
+
+<details>
+<summary>Show solution</summary>
+
+For the normal score in the review question:
+
+```r
+pnorm(2, mean = 2.24, sd = 1.39)
+```
+
+The probability is approximately 0.4315.
+
+For one roll of the biased die, add the probabilities of rolling 1 or 2: $0.41 + 0.25 = 0.66$.
+
+For the mean of 10 rolls, the Central Limit Theorem gives a sampling-distribution mean of 2.24 and standard error $1.39 / \sqrt{10}$:
+
+```r
+pnorm(2, mean = 2.24, sd = 1.39 / sqrt(10))
+```
+
+The probability is approximately 0.2925. This is a normal approximation to the sampling distribution of the mean.
+
+</details>
+
+## SES example
+
+Suppose the average SES of all U.S. students is 18, with a SD of 7.  In addition, we know the distribution of SES can be well-modeled by a normal distribution.
+
+1. What is the range of SES for the majority (95%) of the students?
+
+<br>
+
+2. If you randomly select **one student**, what is the probability that the student has an SES that is below 20?
+
+<br>
+
+3. If you take a random sample of **100 students** and calculate the sample mean of these students, what is the probability that this sample mean is below 20?
+
+<details>
+<summary>Show solution</summary>
+
+1. Based on the [68-95-99.7 rule](https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule), a plus minus 2 standard deviations from the mean covers 95% of the data. Therefore, the range is $18 \pm 2 \times 7$, which is 4 to 32.
+2. For one student:
+
+```r
+pnorm(20, mean = 18, sd = 7)
+```
+
+The probability is approximately 0.6125.
+
+3. For the mean of 100 students, the standard error is $7 / \sqrt{100}$:
+
+```r
+pnorm(20, mean = 18, sd = 7 / sqrt(100))
+```
+
+The probability is approximately 0.9979.
+
+</details>
+
+
+## Birth month example
+
+We represent birth month by numbers (ex: March = 3).  We can also calculate the average birth month.  For example, if Tom was born in March, Jerry was born in April, and Mary was born in August, their average birth month would be (3+4+8)/3=5.
+
+1. If you randomly select a person, what is the probability that the person was born in September or later (i.e., birth month >= 9)?
+
+<br>
+
+2. If you take a random sample of **5 people** and calculate the average birth month of them, what is the probability that the average is >= 9?
+
+<br>
+
+3. If you take a random sample of **100 people** and calculate the average birth month of them, what is the probability that the average is >= 9?
+
+<details>
+<summary>Show solution</summary>
+
+Assume months are equally likely from 1 to 12. The mean is 6.5 and the population SD is $ \approx 3.452$.
+
+1. September through December are 4 of the 12 months, so the probability is $4/12 = 0.3333$.
+
+2. For the mean of 5 people, the Central Limit Theorem approximation has standard error $\sqrt{143/12} / \sqrt{5}$:
+
+```r
+1- pnorm(9, mean = 6.5, sd = 3.452 / sqrt(5))
+```
+
+The probability is approximately 0.0527.
+
+3. For the mean of 100 people:
+
+```r
+1- pnorm(9, mean = 6.5, sd = 3.452 / sqrt(100))
+```
+
+The probability is approximately $2.21 \times 10^{-13}$, effectively zero. These are normal approximations to the sampling distributions of the means.
+
+</details>
+
+## Your own example
+
+Consider the distribution of dog weights. Suppose the average weight for all dogs is 30 lbs and the SD is 10 lbs.
+
+1. If you randomly select a dog, what is the probability that its weight is less than 25 lbs?
+
+2. If you take a random sample of **50 dogs** and calculate the average weight of them, what is the probability that the sample mean is less than 25 lbs?
+
+<details>
+<summary>Show solution</summary>
+
+1. Unknown, since we do not know the shape of the distribution. 
+
+
+2.
+```r
+pnorm(25, mean = 30, sd = 10 / sqrt(50))
+```
+
+The probability is approximately 0.0002.
+
+
+</details>
+
+## Just a fun picture
+
+![](normal_distribution_gym.jpg){.nostretch fig-align="left" width=60%}
+
+
+## Important notes
+
+The Central Limit Theorem works when the sample size is "large enough."  How large is large enough depends on the true population distribution under consideration (e.g., income? Height?)
+
+> In this class, we check for n>30, which is a fairly conservative cutoff.
+
+Data is random due to the process of random sampling.  "Findings" you see in the data (e.g., large/small values of the sample mean) can happen due to random chance!
+
+> If I see that our class average on Exam 2 is higher than the other sections, can I conclude that the hybrid format is better?
+
+Is the data due to random chance?  The answer lies in []{.blank}.
