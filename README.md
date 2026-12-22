@@ -16,10 +16,17 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Open `http://127.0.0.1:8000/`.
 
-## Publish updates
+## Build and publish
 
-After committing updates to the rendered files in `docs/`, publish them to the [hosting repository](https://github.com/Cold-Change/cold-change.github.io).
+Edit the Quarto source in this checkout. The STAT 117 source lives in
+[teaching/STAT117](teaching/STAT117/), and the shared datasets are in
+[dataset](dataset/).
 
-```text
-git subtree push --prefix docs https://github.com/Cold-Change/cold-change.github.io.git main
-```
+Run `quarto render` from the repository root to rebuild the site into
+[docs](docs/). The post-render script builds the lecture slides and copies
+their assets into the published folder. When making targeted edits, render
+the affected pages and preview the result locally.
+
+Commit the source edits and their updated files in `docs/`, then push to
+`main`. GitHub Pages publishes `main` from `/docs`, so the same push updates
+the website.
