@@ -118,6 +118,9 @@ def check(page, base):
     assert page.locator(".schedule tbody tr").count() >= 25
     expect(page.locator(".schedule a[href='/chapters/4/']").first).to_be_visible()
     page.get_by_role("link", name="View the course syllabus").click()
+    materials = page.get_by_role("article", name="Syllabus text").get_by_text("Use the chapter catalog", exact=False)
+    expect(materials.get_by_role("link", name="chapter catalog")).to_have_attribute("href", "/")
+    expect(materials.get_by_role("link", name="course schedule")).to_have_attribute("href", "/schedule/")
     expect(page.get_by_role("link", name="Download syllabus PDF")).to_be_visible()
     pdf_path = page.get_by_role("link", name="Download syllabus PDF").get_attribute("href")
     assert page.request.get(base + pdf_path).body().startswith(b"%PDF-")
@@ -129,6 +132,10 @@ def check(page, base):
     assert page.locator("#homework li a").evaluate_all("links => links.map(link => link.getAttribute('href'))") == [
         f"/teaching/STAT117/course_documents/homework/chapter_{number}.html" for number in CHAPTERS
     ]
+    final = page.get_by_role("link", name="2016 practice final solutions", exact=True)
+    expect(final.locator("..").get_by_text("Correction for Q4(f).", exact=False)).to_be_visible()
+    page.get_by_role("searchbox").fill("2016 practice final solutions")
+    expect(final.locator("..").get_by_text("Correction for Q4(f).", exact=False)).to_be_visible()
     page.get_by_role("searchbox").fill("homework chapter 13")
     expect(page.locator("[data-search-results] a").first).to_have_text("Homework Chapter 13")
     page.get_by_role("searchbox").fill("NBA")
@@ -138,6 +145,11 @@ def check(page, base):
     expect(page.get_by_text("External course platform · Drew login required")).to_be_visible()
     assert "Assignment 4 is the bivariate relationship in-class exercise." not in page.locator("main").inner_text()
     expect(page.get_by_role("link", name="Open Drew Moodle")).to_have_attribute("href", "https://moodle.drew.edu/")
+
+    page.goto(base + "/teaching/STAT117/course_documents/homework/chapter_5.html#exercise-5.16", wait_until="domcontentloaded")
+    solution_516 = page.locator('[id="exercise-5.16"] details')
+    solution_516.locator("summary").click()
+    expect(solution_516.get_by_text("Correction for Exercise 5.16.", exact=False)).to_contain_text("46.0%")
 
     check_practice_bank(page, base)
 

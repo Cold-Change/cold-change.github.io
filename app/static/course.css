@@ -200,6 +200,7 @@ input[type="search"], select {
 .resource-list li { padding: .6rem 0; border-bottom: 1px solid var(--border); }
 .resource-list li:last-child { border-bottom: 0; }
 .resource-list .separate { display: block; font-size: .86rem; }
+.resource-note { display: block; }
 .resource-list + details { margin-top: .85rem; }
 .notice { padding: .8rem 1rem; background: var(--soft); border-radius: 7px; margin: 0 0 1rem; }
 .notice p { margin: .2rem 0 0; }

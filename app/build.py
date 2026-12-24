@@ -15,7 +15,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 from pypdf import PdfReader
 
 from content import (
-    APP, COURSE, COURSE_INDEX, DOCS, FILES, NAVIGATION, ROOT, SYLLABUS,
+    ADVANCED_MATH_CORRECTION, APP, CHAPTER_5_HOMEWORK, COURSE, COURSE_INDEX, DOCS, FILES, NAVIGATION, ROOT, SYLLABUS,
     read_catalog, read_syllabus, rewrite_links, soup_for,
 )
 from validate import validate
@@ -61,6 +61,13 @@ def rehost_document(path, context):
     if main is None:
         raise ValueError(f"Quarto content missing in {path}")
     rewrite_links(main, path)
+    if path == CHAPTER_5_HOMEWORK:
+        solution = main.select_one('[id="exercise-5.16"] details')
+        if solution is None:
+            raise ValueError("Exercise 5.16 solution is missing from Chapter 5 homework")
+        correction = source.new_tag("p", attrs={"class": "notice", "data-course-correction": "exercise-5.16"})
+        correction.string = ADVANCED_MATH_CORRECTION
+        solution.append(correction)
     for node in source.select(
         "#quarto-header, #quarto-sidebar, #quarto-search-results, .quarto-secondary-nav, "
         "nav.page-navigation, footer.footer, #quarto-search-options, [src*='site_libs/quarto-search/'], "

@@ -7,7 +7,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from content import DOCS, LEGACY_HOSTS, rewrite_links
+from content import ADVANCED_MATH_CORRECTION, CHAPTER_5_HOMEWORK, DOCS, LEGACY_HOSTS, rewrite_links
 
 
 def digest(path):
@@ -29,6 +29,12 @@ def validate(out, sources, keep, as_document):
             before = BeautifulSoup((DOCS / source).read_text(encoding="utf-8"), "html.parser").find("main")
             after = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser").find("main")
             rewrite_links(before, source)
+            if source == CHAPTER_5_HOMEWORK:
+                correction = after.select_one('[id="exercise-5.16"] details > [data-course-correction="exercise-5.16"]')
+                if correction is None or correction.get_text() != ADVANCED_MATH_CORRECTION:
+                    errors.append("Missing or incorrect course note for Exercise 5.16")
+                if correction:
+                    correction.decompose()
             if before.decode_contents() != after.decode_contents():
                 errors.append(f"Quarto document content changed unexpectedly: {source}")
 

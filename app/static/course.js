@@ -49,21 +49,28 @@ if (search) {
     }
     const titleMatches = [];
     const textMatches = [];
-    for (const [title, url, body, download] of index) {
+    for (const row of index) {
+      const [title, , body] = row;
       const titleText = title.toLocaleLowerCase();
       if (terms.every((term) => titleText.includes(term))) {
-        titleMatches.push([title, url, download]);
+        titleMatches.push(row);
       } else if (terms.every((term) => titleText.includes(term) || body.includes(term))) {
-        textMatches.push([title, url, download]);
+        textMatches.push(row);
       }
     }
-    for (const [title, url, download] of titleMatches.concat(textMatches)) {
+    for (const [title, url, , download, note] of titleMatches.concat(textMatches)) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.textContent = title;
       link.href = url;
       if (download) link.download = "";
       item.append(link);
+      if (note) {
+        const correction = document.createElement("span");
+        correction.className = "resource-type resource-note";
+        correction.textContent = note;
+        item.append(correction);
+      }
       results.append(item);
     }
     const count = results.childElementCount;

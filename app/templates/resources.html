@@ -4,6 +4,7 @@
   {% for entry in entries %}
   <li><a href="{{ entry.url }}"{% if entry.download %} download{% endif %}>{{ entry.title }}</a>
     {% if entry.pdf %}<a class="separate" href="{{ entry.pdf }}" download>Download PDF <span class="visually-hidden">for {{ entry.title }}</span></a>{% endif %}
+    {% if entry.get("note") %}<span class="resource-type resource-note">{{ entry.note }}</span>{% endif %}
   </li>
   {% endfor %}
 </ul>

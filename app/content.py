@@ -20,6 +20,8 @@ FILES = f"{COURSE}/course_documents"
 COURSE_INDEX = f"{COURSE}/index.html"
 DOCUMENTS_INDEX = f"{FILES}/index.html"
 DATA_INDEX = f"{COURSE}/data/index.html"
+CHAPTER_5_HOMEWORK = f"{FILES}/homework/chapter_5.html"
+ADVANCED_MATH_CORRECTION = "Correction for Exercise 5.16. The overall proportion is 226 ÷ 491, or about 46.0%."
 SYLLABUS = f"{COURSE}/syllabus.html"
 ARCHIVE_URL = "https://github.com/Cold-Change/cold-change.github.io/tree/archive-12-23"
 LEGACY_HOSTS = {"cold-change.github.io", "lu08.github.io"}
@@ -123,7 +125,18 @@ def read_syllabus():
     if not schedule:
         raise ValueError("No dated rows in the Spring syllabus schedule")
     final = re.search(r"^\*\*Optional final exam \(estimated\)\.\*\*\s*(.+)$", source, re.M)
-    main = soup_for(SYLLABUS).find("main")
+    syllabus = soup_for(SYLLABUS)
+    main = syllabus.find("main")
+    materials = main.find("a", string="weekly modules")
+    if materials:
+        following = materials.next_sibling
+        before, match, after = str(following).partition(" for course materials and this syllabus for Spring dates.")
+        if match:
+            materials["href"] = "/"
+            materials.string = "chapter catalog"
+            dates = syllabus.new_tag("a", href="/schedule/")
+            dates.string = "course schedule"
+            following.replace_with(before + " for course materials and ", dates, " for dates." + after)
     rewrite_links(main, SYLLABUS)
     calendar_notes = ""
     for child in main.find_all(recursive=False):
@@ -153,9 +166,12 @@ def text_for_search(soup):
     return " ".join(text.strip() for text in content.stripped_strings if text.strip())
 
 
-def search_row(title, url, words="", download=False):
+def search_row(title, url, words="", download=False, *, note=None):
     tokens = re.findall(r"[\w'-]{3,}", words.lower())
-    return [title, url, " ".join(dict.fromkeys(tokens[:220]))[:950], download]
+    row = [title, url, " ".join(dict.fromkeys(tokens[:220]))[:950], download]
+    if note:
+        row.append(note)
+    return row
 
 
 def read_questions():
@@ -266,6 +282,7 @@ def read_catalog():
         item["title"] = f"Fall 2026 exam {number} solution"
     previous[3]["title"] = "2016 practice final"
     previous[4]["title"] = "2016 practice final solutions"
+    previous[4]["note"] = "Correction for Q4(f). At z ≈ −1.04, the left-tail area is about 15%, as requested in the question."
 
     dataset_page = soup_for(DATA_INDEX).find("main")
     datasets = []
@@ -297,7 +314,7 @@ def read_catalog():
         for entry in group["items"] + group.get("previous", []):
             path = DOCS / unquote(entry["url"].lstrip("/"))
             words = entry["words"] or (text_for_search(soup_for(path.relative_to(DOCS))) if path.is_file() and path.suffix == ".html" else "")
-            resource_search.append(search_row(entry["title"], entry["url"], words, entry["download"]))
+            resource_search.append(search_row(entry["title"], entry["url"], words, entry["download"], note=entry.get("note")))
     first = soup_for(COURSE_INDEX).find("main")
     description = "".join(str(p) for p in first.find_all("p", recursive=False)
                           if not p.get_text(strip=True).startswith("Welcome"))
