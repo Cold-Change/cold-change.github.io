@@ -95,9 +95,10 @@ def print_syllabus(out, context, executable=None):
         page.pdf(path=path, prefer_css_page_size=True, tagged=True, outline=True)
         browser.close()
     reader = PdfReader(path)
-    text = "\n".join(page.extract_text() for page in reader.pages)
-    if "Tentative course schedule" not in text or context["schedule"][-1]["date"] not in text:
-        raise ValueError("Syllabus PDF does not contain the complete schedule")
+    text = " ".join(" ".join(page.extract_text() for page in reader.pages).split())
+    missing_dates = [row["date"] for row in context["schedule"] if row["date"] not in text]
+    if missing_dates or "Tentative course schedule" not in text:
+        raise ValueError(f"Syllabus PDF is missing schedule text for {missing_dates}")
     for page in reader.pages:
         for reference in page.get("/Annots", []):
             action = reference.get_object().get("/A", {})
