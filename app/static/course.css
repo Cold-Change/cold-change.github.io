@@ -210,6 +210,7 @@ input[type="search"], select {
 .schedule th { background: var(--soft); }
 .schedule time { white-space: nowrap; }
 .schedule .row-links { margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .1rem .5rem; font-size: .85rem; }
+.schedule .row-links a { display: inline-flex; align-items: center; min-height: 24px; }
 .frame { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .deck-frame { aspect-ratio: 16 / 9; min-height: 12rem; margin-top: .65rem; }
 .deck-view { position: relative; height: 100vh; height: 100dvh; }
@@ -259,6 +260,9 @@ input[type="search"], select {
 .quarto-reader main.content :is(p, ol, ul) { max-width: none; }
 .quarto-reader .masthead .course-nav a { color: var(--text); }
 .quarto-reader :is(a, a:visited, summary) { color: var(--accent); }
+.quarto-reader main.content :is(p, li) a { text-decoration: underline; }
+.quarto-reader main.content blockquote { color: var(--muted); }
+.quarto-reader main.content :not(pre) > code { background: var(--soft); color: var(--text); }
 .quarto-reader :is(th, td, .table, .callout) { color: var(--text); border-color: var(--border); }
 .quarto-reader .table-striped > tbody > tr:nth-of-type(odd) > *,
 .quarto-reader .sourceCode, .quarto-reader .callout-body-container { background: var(--soft); color: var(--text); }
