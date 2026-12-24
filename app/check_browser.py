@@ -22,6 +22,45 @@ def check_slide_return(page, base, chapter):
     expect(page).to_have_url(base + f"/chapters/{chapter}/#slides")
 
 
+def check_practice_bank(page, base):
+    multiple_choice = open_response = 0
+    for chapter in CHAPTERS:
+        page.goto(base + f"/chapters/{chapter}/", wait_until="domcontentloaded")
+        practice = page.get_by_role("region", name="Practice", exact=True)
+        expect(practice.get_by_role("link")).to_have_count(0)
+        choices = practice.locator("[data-practice]").all()
+        open_questions = practice.locator(".question:not(form)").all()
+        assert choices and open_questions, chapter
+        multiple_choice += len(choices)
+        open_response += len(open_questions)
+        for question in choices:
+            question.get_by_text("Show hint", exact=True).click()
+            expect(question.locator(".hint p")).to_be_visible()
+            correct = question.get_attribute("data-answer")
+            button = question.get_by_role("button", name="Check answer")
+            for choice in question.get_by_role("radio").all():
+                if choice.get_attribute("value") == correct:
+                    continue
+                choice.check()
+                button.click()
+                expect(question.get_by_role("status")).to_have_text("Incorrect. " + choice.get_attribute("data-feedback"))
+                expect(question.locator("[data-explanation]")).to_be_hidden()
+            question.locator(f'input[value="{correct}"]').check()
+            button.click()
+            expect(question.get_by_role("status")).to_have_text("Correct. " + question.get_attribute("data-correct"))
+            question.get_by_text("Show detailed explanation").click()
+            expect(question.locator("[data-explanation] p")).to_be_visible()
+        for question in open_questions:
+            question.get_by_text("Show hint", exact=True).click()
+            expect(question.locator(".hint p")).to_be_visible()
+            question.get_by_text("Reveal solution", exact=True).click()
+            expect(question.locator("details:not(.hint) p")).to_be_visible()
+        if chapter in (2, 8):
+            title = "Reported cumulative percentages" if chapter == 2 else "Standard normal left-tail areas"
+            expect(practice.get_by_role("table", name=title)).to_be_visible()
+    assert (multiple_choice, open_response) == (15, 15)
+
+
 def check(page, base):
     failures = []
     page.on("response", lambda response: failures.append((response.status, response.url))
@@ -55,17 +94,17 @@ def check(page, base):
     check = page.locator("[data-practice]").first
     check.locator("summary").first.click()
     expect(check.locator(".hint p")).to_be_visible()
-    check.get_by_label("15", exact=True).check()
+    check.get_by_label("8.63", exact=True).check()
     check.get_by_role("button", name="Check answer").click()
-    expect(check.get_by_role("status")).to_have_text("Incorrect. That would triple the mean of 5, a different transformation.")
-    check.get_by_label("11", exact=True).check()
+    expect(check.get_by_role("status")).to_have_text("Incorrect. 8.63 would result from adding 5.")
+    check.get_by_label("−1.37", exact=True).check()
     check.get_by_role("button", name="Check answer").click()
-    expect(check.get_by_role("status")).to_have_text("Correct. The new mean is 11.")
+    expect(check.get_by_role("status")).to_have_text("Correct. −1.37.")
     check.get_by_text("Show detailed explanation").click()
-    expect(check.get_by_text("With no scaling", exact=False)).to_be_visible()
+    expect(check.get_by_text("Subtracting 5 from every value", exact=False)).to_be_visible()
     solution = page.locator(".question:not(form)").first
     solution.get_by_text("Reveal solution").click()
-    expect(solution.get_by_text("Subtract 1 from every value", exact=False)).to_be_visible()
+    expect(solution.get_by_text("The respondent reported 53.84 hours", exact=False)).to_be_visible()
     page.reload(wait_until="domcontentloaded")
     expect(check.get_by_role("status")).to_be_empty()
     expect(page.get_by_label("Appearance")).to_have_value("dark")
@@ -100,28 +139,7 @@ def check(page, base):
     assert "Assignment 4 is the bivariate relationship in-class exercise." not in page.locator("main").inner_text()
     expect(page.get_by_role("link", name="Open Drew Moodle")).to_have_attribute("href", "https://moodle.drew.edu/")
 
-    page.goto(base + "/chapters/1/", wait_until="domcontentloaded")
-    items = page.locator("[data-practice]").filter(has=page.get_by_role("link", name="Exercise 1.6"))
-    expect(items).to_have_count(3)
-    for question, (answer, distractor, variable, part) in zip(items.all(), [
-        ("Continuous", "Nominal", "AGE", "a"), ("Nominal", "Ordinal", "EXTRAC", "b"),
-        ("Ordinal", "Continuous", "TIME", "c"),
-    ], strict=True):
-        expect(question.get_by_role("link", name=f"Exercise 1.6 · part {part}")).to_have_attribute(
-            "href", "/teaching/STAT117/course_documents/homework/chapter_1.html#exercise-1.6"
-        )
-        question.get_by_text("Show hint", exact=True).click()
-        expect(question.locator(".hint p")).to_be_visible()
-        question.get_by_label(distractor, exact=True).check()
-        question.get_by_role("button", name="Check answer").click()
-        assert question.get_by_role("status").inner_text().startswith("Incorrect. ")
-        question.get_by_label(answer, exact=True).check()
-        question.get_by_role("button", name="Check answer").click()
-        expect(question.get_by_role("status")).to_have_text(f"Correct. {variable} is {answer.lower()}.")
-        question.get_by_text("Show detailed explanation").click()
-        expect(question.locator("[data-explanation] p")).to_be_visible()
-    page.get_by_text("Reveal solution", exact=True).click()
-    expect(page.get_by_text("Both are continuous in the exercise.", exact=False)).to_be_visible()
+    check_practice_bank(page, base)
 
     picker = page.get_by_label("Appearance")
     assert picker.locator("option").all_text_contents() == ["Default", "Green", "Pink", "Light", "Dark", "Blue", "Lavender", "Amber"]
@@ -144,7 +162,7 @@ def check(page, base):
 
 
 def check_mobile(page, base):
-    for route in ("/", "/chapters/4/", "/schedule/", "/syllabus/", "/resources/"):
+    for route in ("/", "/chapters/2/", "/chapters/4/", "/chapters/8/", "/schedule/", "/syllabus/", "/resources/"):
         page.goto(base + route, wait_until="domcontentloaded")
         width, scroll = page.evaluate("() => [document.documentElement.clientWidth, document.documentElement.scrollWidth]")
         assert width == scroll, (route, width, scroll)

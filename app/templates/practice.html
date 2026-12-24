@@ -1,3 +1,14 @@
+{% macro evidence(question) %}
+  {% if question.get("evidence") %}
+  <table class="practice-evidence">
+    <caption>{{ question.evidence.caption }}</caption>
+    <thead><tr>{% for label in question.evidence.headers %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in question.evidence.rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+{% endmacro %}
 <section class="section" id="practice" aria-labelledby="practice-title" tabindex="-1">
   <h2 id="practice-title">Practice</h2>
   {% for group, questions in chapter.questions.items() %}
@@ -7,6 +18,7 @@
       <form class="question" data-practice data-answer="{{ question.correct }}" data-correct="{{ question.short }}">
         <fieldset>
           <legend>{{ question.prompt }}</legend>
+          {{ evidence(question) }}
           {% for choice in question.choices %}
           <label><input type="radio" name="answer" value="{{ loop.index0 }}" data-feedback="{{ choice.feedback }}" required> {{ choice.text }}</label>
           {% endfor %}
@@ -15,14 +27,13 @@
         <button class="button" type="submit">Check answer</button>
         <p class="feedback" role="status"></p>
         <details data-explanation hidden><summary>Show detailed explanation</summary><p>{{ question.solution }}</p></details>
-        <p class="source">Source <a href="{{ question.source }}">{{ question.citation }}</a></p>
       </form>
       {% else %}
       <div class="question">
         <p><strong>{{ question.prompt }}</strong></p>
+        {{ evidence(question) }}
         <details class="hint"><summary>Show hint</summary><p>{{ question.hint }}</p></details>
         <details><summary>Reveal solution</summary><p>{{ question.solution }}</p></details>
-        <p class="source">Source <a href="{{ question.source }}">{{ question.citation }}</a></p>
       </div>
       {% endif %}
     {% endfor %}

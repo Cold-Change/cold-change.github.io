@@ -2,642 +2,489 @@
   {
     "chapter": 1,
     "group": "Variables and measurement",
-    "source": "teaching/STAT117/course_documents/all_lectures/chapter_1_slide.html",
-    "anchor": "measure-type-examples",
-    "citation": "Lecture · Measure type examples",
-    "prompt": "School type in eighth grade is coded 1 for public, 2 for private religious, and 3 for private non-religious. What is the level of measurement?",
-    "hint": "Do the numbers measure a quantity or name a category?",
+    "prompt": "A table identifies each group by its college major, such as English or mathematics, and reports the group's typical earnings in dollars. How should the two variables be classified?",
+    "hint": "Ask what the major labels represent and whether a difference in dollar amounts is meaningful.",
     "choices": [
       {
-        "text": "Nominal",
+        "text": "Major is ordinal and the earnings amount is continuous.",
+        "feedback": "Major is not ordinal. Even if a table is arranged by earnings, that ordering belongs to the earnings column."
+      },
+      {
+        "text": "Major is nominal and the earnings amount is continuous.",
         "feedback": ""
       },
       {
-        "text": "Ordinal",
-        "feedback": "The school types have no natural ranking."
-      },
-      {
-        "text": "Continuous",
-        "feedback": "The numbers are category codes, not measurements on a scale."
+        "text": "Major is nominal and the earnings amount is nominal.",
+        "feedback": "Earnings are not nominal. The numbers measure an amount."
       }
     ],
-    "correct": 0,
-    "short": "School type is nominal.",
-    "solution": "The numeric codes distinguish three categories. Reassigning the codes leaves the school types unchanged, so their numeric order carries no meaning."
+    "correct": 1,
+    "short": "Major is nominal and the earnings amount is continuous.",
+    "solution": "The majors are named categories without a natural ranking. Earnings are measured in dollars, so differences in values have quantitative meaning."
   },
   {
     "chapter": 1,
-    "group": "Chapter review",
-    "anchor": "exercise-1.6",
-    "citation": "Exercise 1.6 · part a",
-    "prompt": "A student survey records AGE in years. What is its level of measurement in the exercise?",
-    "hint": "Think about what a difference of one year tells you about two students.",
+    "group": "Variables and measurement",
+    "prompt": "A survey records number of children as categories from 0 through 7, followed by a category coded 8 for 8 or more . How should the recorded variable be treated when that last category is included?",
+    "hint": "What does a recorded 8 tell you about the respondent, and what does it leave unknown?",
     "choices": [
       {
-        "text": "Nominal",
-        "feedback": "A value in years measures age. It does more than name a group."
-      },
-      {
         "text": "Ordinal",
-        "feedback": "The ages can be ordered, and the differences in years also have a measurable meaning."
+        "feedback": ""
       },
       {
-        "text": "Continuous",
+        "text": "Nominal",
+        "feedback": "Nominal misses the natural order of the categories."
+      },
+      {
+        "text": "A numeric count that tells the exact number for every respondent",
+        "feedback": "The final code does not establish that every respondent assigned to it has exactly eight children."
+      }
+    ],
+    "correct": 0,
+    "short": "Ordinal.",
+    "solution": "The categories can be put in order from fewer children to more, but the final category combines several possible counts."
+  },
+  {
+    "chapter": 1,
+    "group": "Variables and measurement",
+    "prompt": "A child-care survey records respondent gender as male or female, highest education category, and weekly hours spent working, attending school, or commuting. Which of these variables is dichotomous, and what makes it dichotomous?",
+    "hint": "Count the possible categories for each recorded variable.",
+    "solution": "Respondent gender is dichotomous as recorded in this survey because the variable has exactly two categories, male and female. Education has several categories and weekly hours is a measured amount."
+  },
+  {
+    "chapter": 2,
+    "group": "Frequency distributions and percentiles",
+    "prompt": "A survey summary of the number of children reported by respondents gives these cumulative percentages. What percentage of respondents with valid answers reported five or fewer children?",
+    "hint": "Locate the row for the cutoff in the question. A cumulative percentage already includes the rows below the cutoff.",
+    "evidence": {
+      "caption": "Reported cumulative percentages",
+      "headers": [
+        "Number of children at or below the cutoff",
+        "Cumulative percentage"
+      ],
+      "rows": [
+        [
+          "2",
+          "72.1%"
+        ],
+        [
+          "5",
+          "96.9%"
+        ]
+      ]
+    },
+    "choices": [
+      {
+        "text": "72.1%",
+        "feedback": "72.1% is the cumulative percentage for two or fewer."
+      },
+      {
+        "text": "24.8%",
+        "feedback": "24.8% is the difference between the two cumulative percentages. It covers three through five children."
+      },
+      {
+        "text": "96.9%",
         "feedback": ""
       }
     ],
     "correct": 2,
-    "short": "AGE is continuous.",
-    "solution": "The exercise treats age in years as a measured quantity. A difference of two years has the same meaning anywhere on the scale."
-  },
-  {
-    "chapter": 1,
-    "group": "Chapter review",
-    "anchor": "exercise-1.6",
-    "citation": "Exercise 1.6 · part b",
-    "prompt": "A student survey records EXTRAC as the type of extracurricular activity on which a student spends the most time, such as sports, student government, or clubs. What is its level of measurement?",
-    "hint": "Consider whether the activity types have a natural order.",
-    "choices": [
-      {
-        "text": "Nominal",
-        "feedback": ""
-      },
-      {
-        "text": "Ordinal",
-        "feedback": "The numeric codes label the activity types. They do not rank them."
-      },
-      {
-        "text": "Continuous",
-        "feedback": "This variable records an activity category rather than the number of hours spent on it."
-      }
-    ],
-    "correct": 0,
-    "short": "EXTRAC is nominal.",
-    "solution": "The categories include sports, student government, clubs and organizations, and none. The code for each category is a label, so changing the codes would leave the meaning of the responses the same."
-  },
-  {
-    "chapter": 1,
-    "group": "Chapter review",
-    "anchor": "exercise-1.6",
-    "citation": "Exercise 1.6 · part c",
-    "prompt": "A student survey records TIME spent on extracurricular activities in ranges such as 1–2, 3–5, and 6–10 hours per week. What is the level of measurement of the recorded variable?",
-    "hint": "Consider what you know about the order of the categories and what you know about an individual's exact hours.",
-    "choices": [
-      {
-        "text": "Nominal",
-        "feedback": "The ranges have a natural order from less time to more time."
-      },
-      {
-        "text": "Ordinal",
-        "feedback": ""
-      },
-      {
-        "text": "Continuous",
-        "feedback": "The survey records a range, so the value does not give the exact number of hours."
-      }
-    ],
-    "correct": 1,
-    "short": "TIME is ordinal.",
-    "solution": "The codes correspond to time ranges in increasing order. The order gives a ranking, while the difference between two codes cannot be interpreted as an exact difference in hours."
-  },
-  {
-    "chapter": 1,
-    "group": "Chapter review",
-    "anchor": "exercise-1.8",
-    "citation": "Exercise 1.8 · part a",
-    "prompt": "CURSMOKE1 is coded 0 for no and 1 for yes. How is it classified in the Framingham exercise?",
-    "hint": "How many possible categories does the variable have?",
-    "choices": [
-      {
-        "text": "Continuous",
-        "feedback": "The numbers label responses; neither gives an amount of smoking."
-      },
-      {
-        "text": "Dichotomous",
-        "feedback": ""
-      },
-      {
-        "text": "Ordinal",
-        "feedback": "The values distinguish two response categories rather than ranked amounts."
-      }
-    ],
-    "correct": 1,
-    "short": "CURSMOKE1 is dichotomous.",
-    "solution": "The two possible outcomes are no and yes. The 0 and 1 codes label those outcomes."
-  },
-  {
-    "chapter": 1,
-    "group": "Chapter review",
-    "anchor": "exercise-1.8",
-    "citation": "Exercise 1.8 · parts b and c",
-    "prompt": "The Framingham exercise records average cigarettes smoked per day (CIGPDAY1) and body mass index (BMI1). Identify the measure type of each variable and explain your reasoning.",
-    "hint": "Consider whether either variable can take a fractional value.",
-    "solution": "Both are continuous in the exercise. An average number of cigarettes per day can include a fraction even though cigarettes are counted individually, and BMI is a numeric measurement that can include decimals."
+    "short": "96.9%.",
+    "solution": "The second row includes everybody who reported 0 through 5 children."
   },
   {
     "chapter": 2,
-    "group": "Frequency distributions",
-    "anchor": "exercise-2.1",
-    "citation": "Exercise 2.1 · part a",
-    "prompt": "In the NELS ABSENT12 frequency distribution, how many students were absent 3–6 times?",
-    "hint": "Read the frequency for the whole interval, not a single value.",
+    "group": "Frequency distributions and percentiles",
+    "prompt": "In a child-care survey, one respondent spent 10 hours making their most recent child-care decision. The survey summary gives that response a percentile rank of 71.3%. Interpret the percentile rank in context, including which respondents the percentage describes.",
+    "hint": "A percentile rank refers to a share of the observed responses at or below a value.",
+    "solution": "About 71.3% of respondents with a valid answer reported spending 10 hours or less making their most recent child-care decision."
+  },
+  {
+    "chapter": 3,
+    "group": "Center, spread, and skewness",
+    "prompt": "A child-care survey summarizes weekly work, school, and commuting hours. The interquartile range is 42 hours for men and 40 hours for women. Based on the middle half of each group's distribution, which group has less consistent hours?",
+    "hint": "The interquartile range measures how far apart the first and third quartiles are.",
     "choices": [
       {
-        "text": "45",
-        "feedback": "That is the estimated frequency for exactly three absences under an additional assumption."
+        "text": "Women, because a smaller IQR indicates more spread.",
+        "feedback": "A smaller IQR means less spread in the middle half."
       },
       {
-        "text": "180",
+        "text": "Men, because their middle half spans more hours.",
         "feedback": ""
       },
       {
-        "text": "36",
-        "feedback": "That is the percentage (36%), not the number of students."
+        "text": "Neither group, because the IQR only measures center.",
+        "feedback": "The IQR measures spread. The median is a measure of center."
       }
     ],
     "correct": 1,
-    "short": "The interval contains 180 students.",
-    "solution": "The 3–6 category has frequency 180. This is 36% of the 500 cases."
-  },
-  {
-    "chapter": 2,
-    "group": "Frequency distributions",
-    "anchor": "exercise-2.1",
-    "citation": "Exercise 2.1 · part b",
-    "prompt": "Can the frequency table tell you exactly how many NELS students were absent three times?",
-    "hint": "Check whether the table lists 3 separately or groups it with other values.",
-    "solution": "The exact count is unavailable because 3 through 6 are grouped. If the 180 students were equally divided among those four values, the estimate would be 45."
-  },
-  {
-    "chapter": 2,
-    "group": "Chapter review",
-    "anchor": "exercise-2.2",
-    "citation": "Exercise 2.2 · part d",
-    "prompt": "Why is the cumulative percent for the NELS variable PARMARL8 not meaningful?",
-    "hint": "Ask what ordering marital-status codes imply.",
-    "solution": "PARMARL8 is nominal. The marital-status categories have no inherent order, so a cumulative sum depends on an arbitrary coding order."
+    "short": "Men.",
+    "solution": "Their middle half spans 42 hours, compared with 40 hours for women, so the reported spread is slightly larger for men."
   },
   {
     "chapter": 3,
-    "group": "Center and spread",
-    "anchor": "exercise-3.9",
-    "citation": "Exercise 3.9",
-    "prompt": "What is the interquartile range of eighth-grade self-concept (SLFCNC08) in the worked NELS exercise?",
-    "hint": "Choose the statistic for the middle half of the distribution.",
-    "choices": [
-      {
-        "text": "32",
-        "feedback": "That is the full range in the exercise."
-      },
-      {
-        "text": "5.97",
-        "feedback": "That is the reported standard deviation."
-      },
-      {
-        "text": "9",
-        "feedback": ""
-      }
-    ],
-    "correct": 2,
-    "short": "The interquartile range is 9.",
-    "solution": "The IQR measures the distance from the 25th to the 75th percentile. The worked summary gives IQR 9, range 32, and SD 5.97."
+    "group": "Center, spread, and skewness",
+    "prompt": "A child-care survey compares weekly work, school, and commuting hours. The women's distribution has a pronounced right tail. The sample medians are 40 hours for men and 16 hours for women. Which group typically reports more hours, and why are the medians appropriate evidence for the comparison?",
+    "hint": "Consider which measure of center depends less on unusually high hours.",
+    "solution": "Men typically report more weekly hours in this sample. Their median is 40 hours, compared with 16 hours for women. The median is less sensitive than the mean to unusually large values in the right tail."
   },
   {
     "chapter": 3,
-    "group": "Shape and comparisons",
-    "anchor": "exercise-3.10",
-    "citation": "Exercise 3.10 · parts a–b",
-    "prompt": "Which measure of center is used to compare NELS math achievement by family computer ownership, and why?",
-    "hint": "Look at the shape of the two distributions before choosing a statistic.",
-    "solution": "The worked solution uses medians because both distributions are negatively skewed. The median is 59.01 for students whose family owned a computer and 55.76 for students whose family did not."
-  },
-  {
-    "chapter": 3,
-    "group": "Chapter review",
-    "anchor": "exercise-3.12",
-    "citation": "Exercise 3.12 · part a",
-    "prompt": "Are eighth-grade or twelfth-grade NELS self-concept scores more severely skewed? Support your answer with the reported statistics.",
-    "hint": "Compare the magnitudes and signs of the skewness ratios.",
-    "solution": "Both are negatively skewed. The eighth-grade ratio is −2.62 and the twelfth-grade ratio is −3.52, so the twelfth-grade distribution is more severely negatively skewed."
+    "group": "Center, spread, and skewness",
+    "prompt": "A child-care survey compares weekly work, school, and commuting hours between men and women. The reported skewness ratios are +1.11 for men and +5.78 for women. Using the course guideline that an absolute ratio above 2 suggests severe skew, which group shows severe skew? State the direction and explain your choice.",
+    "hint": "Use absolute magnitude to judge severity and the sign to identify direction.",
+    "solution": "Only the women's distribution meets the guideline for severe skew. Its absolute ratio of 5.78 exceeds 2, and its positive sign means right skew. The men's ratio is also positive, but its absolute value of 1.11 is below the cutoff."
   },
   {
     "chapter": 4,
     "group": "Linear transformations",
-    "anchor": "exercise-4.1",
-    "citation": "Exercise 4.1 · part d",
-    "prompt": "If every value in a distribution with mean 5 has the constant 6 added, what is the new mean?",
-    "hint": "The entire distribution shifts by the same amount.",
+    "prompt": "The mean social-support score in a sample of ever-divorced people is 3.63. A transformed score subtracts 5 from every original score. What is the mean of the transformed scores?",
+    "hint": "The same shift applies to every score in the distribution.",
     "choices": [
       {
-        "text": "15",
-        "feedback": "That would triple the mean of 5, a different transformation."
+        "text": "8.63",
+        "feedback": "8.63 would result from adding 5."
       },
       {
-        "text": "11",
-        "feedback": ""
+        "text": "3.63",
+        "feedback": "The mean moves when the scores are shifted."
       },
       {
-        "text": "5",
-        "feedback": "Adding a constant leaves spread unchanged, but it shifts the mean."
-      }
-    ],
-    "correct": 1,
-    "short": "The new mean is 11.",
-    "solution": "With no scaling, the mean increases by exactly the constant added to every value: 5 + 6 = 11."
-  },
-  {
-    "chapter": 4,
-    "group": "Linear transformations",
-    "anchor": "exercise-4.8",
-    "citation": "Exercise 4.8",
-    "prompt": "SEX is coded 1 for men and 2 for women. How do you interpret its mean of 1.5 as a proportion of women?",
-    "hint": "Convert the codes from 1 and 2 to 0 and 1.",
-    "solution": "Subtract 1 from every value. The recoded mean is 1.5 − 1 = 0.5. The ones now represent women, so 50% of the respondents are women."
-  },
-  {
-    "chapter": 4,
-    "group": "Z-scores",
-    "anchor": "exercise-4.9",
-    "citation": "Exercise 4.9 · part b",
-    "prompt": "In the worked NELS FAMSIZE exercise, what is the z-score for a household of six?",
-    "hint": "Use the standardized value for the six-person household, not another part of the exercise.",
-    "choices": [
-      {
-        "text": "−1.28",
-        "feedback": "This is the supplied z-score for the approximately three-person household."
-      },
-      {
-        "text": "31",
-        "feedback": "This is the count of outliers in the exercise."
-      },
-      {
-        "text": "0.99",
+        "text": "−1.37",
         "feedback": ""
       }
     ],
     "correct": 2,
-    "short": "The z-score is approximately 0.99.",
-    "solution": "The solution reports a z-score of 0.99 for six members, about one standard deviation above the mean."
+    "short": "−1.37.",
+    "solution": "Subtracting 5 from every value reduces the mean by 5. The new mean is 3.63 − 5."
   },
   {
     "chapter": 4,
-    "group": "Z-scores",
-    "source": "teaching/STAT117/course_documents/all_lectures/chapter_4_slide.html",
-    "anchor": "z-scores-and-outliers",
-    "citation": "Lecture · Z-scores and outliers",
-    "prompt": "In the slide’s NELS SES example, the mean is 18.4 and standard deviation is 6.92. What raw score corresponds to z = −0.5?",
-    "hint": "Multiply z by the standard deviation, then add the mean.",
-    "solution": "Raw score = 18.4 + (−0.5 × 6.92) = 14.94."
-  },
-  {
-    "chapter": 4,
-    "group": "Chapter review",
-    "anchor": "exercise-4.11",
-    "citation": "Exercise 4.11 · parts d–e",
-    "prompt": "Using the solution for UNITENGL and UNITMATH, is 5.5 years more unusual for English or math? Use both the z-scores and cumulative percentages.",
-    "hint": "Compare how far each value sits above its own distribution’s center.",
-    "solution": "Both measures place 5.5 years farther into the upper tail for math. The z-scores are 2.07 for English and 2.31 for math. The cumulative percentages are 98.2% for English and 99.0% for math."
-  },
-  {
-    "chapter": 5,
-    "group": "Scatterplots and correlation",
-    "anchor": "exercise-5.1",
-    "citation": "Exercise 5.1",
-    "prompt": "Why might a correlation be an incomplete summary of the relationship between PERTAK and SAT Writing scores in the States dataset?",
-    "hint": "Look for curvature rather than relying on the sign of a single statistic.",
-    "solution": "The solution identifies a linear component, but the scatterplot suggests that a simple curve represents the pattern better than a straight line."
-  },
-  {
-    "chapter": 5,
-    "group": "Scatterplots and correlation",
-    "source": "teaching/STAT117/course_documents/all_lectures/chapter_5_slide.html",
-    "anchor": "exercise",
-    "citation": "Lecture · AllCountries exercise",
-    "prompt": "Internet access and life expectancy have Pearson r = 0.812 in the slide’s AllCountries example. Which interpretation fits?",
-    "hint": "The sign describes direction and the magnitude describes strength.",
+    "group": "Z-scores and relative position",
+    "prompt": "In a child-care survey, the mean weekly work, school, and commuting time is 23.06 hours, with a standard deviation of 20.52 hours. What is the z-score for a respondent who reported 0 hours?",
+    "hint": "Subtract the mean from the observed value, then divide by the standard deviation.",
     "choices": [
       {
-        "text": "A strong positive linear relationship",
+        "text": "−1.12",
         "feedback": ""
       },
       {
-        "text": "A strong negative linear relationship",
-        "feedback": "The reported correlation is positive."
+        "text": "+1.12",
+        "feedback": "+1.12 reverses the subtraction and would put the score above the mean."
       },
       {
-        "text": "A negligible linear relationship",
-        "feedback": "The reported magnitude is not close to zero."
+        "text": "0",
+        "feedback": "A z-score of 0 means the raw value is equal to the mean."
       }
     ],
     "correct": 0,
-    "short": "The relationship is strong and positive.",
-    "solution": "Countries with greater internet access tend to have higher life expectancy in the example. The reported correlation describes a linear association."
+    "short": "−1.12.",
+    "solution": "Compute (0 − 23.06) ÷ 20.52, which is about −1.12. The respondent reported about 1.12 standard deviations fewer hours than the sample mean."
+  },
+  {
+    "chapter": 4,
+    "group": "Z-scores and relative position",
+    "prompt": "Mean weekly work, school, and commuting time is 23.06 hours and the standard deviation is 20.52 hours. A respondent's z-score is +1.50. How many weekly hours did they report? Show your calculation.",
+    "hint": "Convert the number of standard deviations back to hours, then start from the mean.",
+    "solution": "Multiply 1.50 by 20.52 hours to get 30.78 hours above the mean. Add that difference to 23.06 hours. The respondent reported 53.84 hours."
+  },
+  {
+    "chapter": 4,
+    "group": "Z-scores and relative position",
+    "prompt": "Social-support scores in a sample of ever-divorced people have mean 3.63 and SD 1.008. A score of 5 has an observed cumulative percentage of 96.9%. Find the z-score for 5 and explain what each of the two measures says about the score's position in the sample.",
+    "hint": "The z-score reports distance from the mean. The cumulative percentage reports the share at or below the score.",
+    "solution": "The z-score is (5 − 3.63) ÷ 1.008 ≈ 1.36, so the score is about 1.36 standard deviations above the mean. The observed cumulative percentage means that about 96.9% of the sample scored 5 or below. The two values describe position using different units."
   },
   {
     "chapter": 5,
-    "group": "Chapter review",
-    "anchor": "exercise-5.3",
-    "citation": "Exercise 5.3",
-    "prompt": "Rank the States dataset relationships of SAT Critical Reading with SAT Math, percent taking the SAT, and student–teacher ratio from strongest to weakest.",
-    "hint": "Use the scatterplots and compare the clarity of the linear patterns.",
-    "solution": "The published solution ranks SAT Math first, percent taking the SAT second, and student–teacher ratio last."
-  },
-  {
-    "chapter": 5,
-    "group": "Chapter review",
-    "anchor": "exercise-5.6",
-    "citation": "Exercise 5.6",
-    "prompt": "Which of the three explanatory variables has the strongest correlation with educational expenditure per pupil in the worked States exercise?",
-    "hint": "Compare absolute values; a negative correlation can be strong.",
+    "group": "Correlation",
+    "prompt": "In a survey, the Pearson correlation between respondents' weekly work, school, and commuting hours and their partners' weekly hours is +0.179. Which interpretation fits?",
+    "hint": "The sign gives the direction. The absolute value helps you decide the strength.",
     "choices": [
       {
-        "text": "Average SAT verbal score",
-        "feedback": "The magnitude is .25, smaller than the strongest magnitude."
+        "text": "A strong positive association",
+        "feedback": "The positive sign is correct for the strong positive option, but .179 is small in magnitude."
       },
       {
-        "text": "Teacher salary",
-        "feedback": ""
+        "text": "A weak negative association",
+        "feedback": "A weak negative association would have a negative coefficient."
       },
       {
-        "text": "Student–teacher ratio",
-        "feedback": "The magnitude is .48, smaller than the strongest magnitude."
-      }
-    ],
-    "correct": 1,
-    "short": "Teacher salary has the strongest correlation.",
-    "solution": "The worked correlations are .72 for salary, −.25 for verbal scores, and −.48 for student–teacher ratio."
-  },
-  {
-    "chapter": 6,
-    "group": "Predictions",
-    "anchor": "exercise-6.1",
-    "citation": "Exercise 6.1 · part 5",
-    "prompt": "For the worked States model, predicted expenditure = 0.276 × teacher salary − 3,372.988. What is predicted at a salary of $40,000?",
-    "hint": "Substitute 40,000 for the predictor before applying the intercept.",
-    "choices": [
-      {
-        "text": "$11,040",
-        "feedback": "That is the product before subtracting the intercept."
-      },
-      {
-        "text": "$7,667.01",
-        "feedback": ""
-      },
-      {
-        "text": "$3,372.99",
-        "feedback": "That is the magnitude of the intercept, not the prediction."
-      }
-    ],
-    "correct": 1,
-    "short": "The model predicts $7,667.01.",
-    "solution": "The product is $11,040. Subtracting $3,372.988 yields $7,667.012, which rounds to $7,667.01."
-  },
-  {
-    "chapter": 6,
-    "group": "Interpreting a model",
-    "anchor": "exercise-6.3",
-    "citation": "Exercise 6.3 · part 3",
-    "prompt": "In the NELS model predicting twelfth-grade math achievement from SES, what does the slope 0.368 mean?",
-    "hint": "State the change in the predicted outcome for a one-unit change in the predictor.",
-    "solution": "Each one-point increase in SES is associated with an average increase of 0.368 points in twelfth-grade math achievement."
-  },
-  {
-    "chapter": 6,
-    "group": "Chapter review",
-    "anchor": "exercise-6.1",
-    "citation": "Exercise 6.1 · part 6",
-    "prompt": "Why does the worked States exercise decline to predict spending at a teacher salary of $80,000?",
-    "hint": "Compare the requested predictor with the range used to fit the model.",
-    "solution": "The value $80,000 is well beyond the largest teacher salary in those data, so the prediction would extrapolate outside the range described by the exercise."
-  },
-  {
-    "chapter": 7,
-    "group": "Basic probability",
-    "anchor": "exercise-7.1",
-    "citation": "Exercise 7.1 · part a",
-    "prompt": "In the NELS EDEXPECT exercise, what is the approximate probability that a randomly chosen student expects to earn a bachelor’s degree?",
-    "hint": "Use the 159 bachelor’s-degree responses out of 500.",
-    "choices": [
-      {
-        "text": ".38",
-        "feedback": "This is for a master’s degree in the exercise."
-      },
-      {
-        "text": ".32",
-        "feedback": ""
-      },
-      {
-        "text": ".70",
-        "feedback": "This combines bachelor’s and master’s degrees."
-      }
-    ],
-    "correct": 1,
-    "short": "The probability is approximately .32.",
-    "solution": "Divide the number of bachelor’s responses, 159, by the total of 500. This gives .318, rounded to .32."
-  },
-  {
-    "chapter": 7,
-    "group": "Chapter review",
-    "anchor": "exercise-7.1",
-    "citation": "Exercise 7.1 · parts c–d",
-    "prompt": "Using the rounded probabilities in Exercise 7.1, find the chance of expecting either a bachelor’s or master’s degree, and the chance of expecting something other than a bachelor’s degree.",
-    "hint": "Apply the addition rule to the two distinct categories and the complement rule to the second question.",
-    "solution": "The categories are disjoint, so the first answer is .32 + .38 = .70. The second answer is 1 − .32 = .68."
-  },
-  {
-    "chapter": 8,
-    "group": "Standard normal areas",
-    "anchor": "exercise-8.14",
-    "citation": "Exercise 8.14 · part 1",
-    "prompt": "For a standard normal score, what is approximately the probability of being above z = 1.36?",
-    "hint": "The area above this positive z-score is the smaller tail.",
-    "choices": [
-      {
-        "text": ".91",
-        "feedback": "That is the probability below z = 1.36."
-      },
-      {
-        "text": ".09",
-        "feedback": ""
-      },
-      {
-        "text": ".02",
-        "feedback": "That is the area below z = −2.08 in a different part of the exercise."
-      }
-    ],
-    "correct": 1,
-    "short": "The upper tail is approximately .09.",
-    "solution": "The exercise gives approximately .91 below 1.36, leaving 1 − .91 = .09 above it."
-  },
-  {
-    "chapter": 8,
-    "group": "Standard normal areas",
-    "anchor": "exercise-8.14",
-    "citation": "Exercise 8.14 · part 5",
-    "prompt": "Find the approximate probability between z = −2.08 and z = 1.36.",
-    "hint": "Subtract the lower cumulative area from the upper cumulative area.",
-    "solution": "The worked areas are .91 below z = 1.36 and .02 below z = −2.08. Their difference is .89."
-  },
-  {
-    "chapter": 8,
-    "group": "Chapter review",
-    "anchor": "exercise-8.19",
-    "citation": "Exercise 8.19 · part 4",
-    "prompt": "A normal distribution has mean 50 and standard deviation 10. What is approximately the probability of scoring below 40?",
-    "hint": "Convert 40 to a standard normal score before finding the lower tail.",
-    "choices": [
-      {
-        "text": ".84",
-        "feedback": "This is the area above 40."
-      },
-      {
-        "text": ".02",
-        "feedback": "The lower tail for z = −1 has more area than .02."
-      },
-      {
-        "text": ".16",
+        "text": "A weak positive association",
         "feedback": ""
       }
     ],
     "correct": 2,
-    "short": "The probability below 40 is approximately .16.",
-    "solution": "The z-score is (40 − 50) / 10 = −1. The area below −1 is about .16."
+    "short": "A weak positive association.",
+    "solution": "Respondents with more weekly hours tend to have partners with more hours, but the tendency is weak."
+  },
+  {
+    "chapter": 5,
+    "group": "Correlation",
+    "prompt": "A child-care survey records highest education in ordered categories and household income in ordered bands. Which method fits the course's treatment of these two variables?",
+    "hint": "The category order is meaningful. The distances between adjacent category codes need not be equal.",
+    "choices": [
+      {
+        "text": "Pearson correlation applied directly to the category codes",
+        "feedback": "Pearson applied directly to the codes would treat gaps between categories as quantitative distances."
+      },
+      {
+        "text": "Spearman rank correlation",
+        "feedback": ""
+      },
+      {
+        "text": "A paired t-test on the two recorded category numbers",
+        "feedback": "A paired t-test would compare a mean difference between two measurements on a comparable scale. These codes measure different attributes."
+      }
+    ],
+    "correct": 1,
+    "short": "Spearman rank correlation.",
+    "solution": "Both variables can be ranked. A rank correlation measures whether higher education categories tend to accompany higher or lower income bands."
+  },
+  {
+    "chapter": 5,
+    "group": "Contingency tables",
+    "prompt": "In a child-care survey, 15.6% of male respondents' households and 16.8% of female respondents' households received child-care assistance. Do these sample rates suggest a substantial relationship between respondent gender and receipt of assistance? Explain using both rates.",
+    "hint": "Compare percentages within each group rather than the number of households in the groups.",
+    "solution": "The sample rates are close, differing by 16.8 − 15.6 = 1.2 percentage points. That suggests little or no substantial association in this sample, even though the rate for female respondents' households is slightly higher."
+  },
+  {
+    "chapter": 5,
+    "group": "Interpreting study results",
+    "prompt": "Among recreational runners, half-marathon time correlates −0.59 with maximum oxygen uptake, +0.55 with body mass index, and −0.53 with weekly running distance. A lower race time means a faster runner. For each characteristic, do faster runners tend to have higher or lower values? Explain how you used the signs.",
+    "hint": "Interpret the coefficients against race time, where a smaller number represents better performance.",
+    "solution": "Faster runners tend to have higher maximum oxygen uptake and longer weekly running distances. For both measures, the negative coefficient associates a higher value with a lower race time. They tend to have lower BMI because the positive BMI coefficient associates a higher BMI with a higher race time."
+  },
+  {
+    "chapter": 6,
+    "group": "Predictions and coefficients",
+    "prompt": "A fitted model predicts the respondent's weekly work, school, and commuting hours as 18.020 + 0.171 × their partner's weekly hours. What does it predict for a respondent whose partner reports 40 hours?",
+    "hint": "Multiply the partner's hours by the slope, then apply the intercept.",
+    "choices": [
+      {
+        "text": "6.84 hours",
+        "feedback": "6.84 leaves out the intercept."
+      },
+      {
+        "text": "18.19 hours",
+        "feedback": "18.19 adds only one copy of the slope instead of multiplying by 40."
+      },
+      {
+        "text": "24.86 hours",
+        "feedback": ""
+      }
+    ],
+    "correct": 2,
+    "short": "24.86 hours.",
+    "solution": "Substitute 40 to obtain 18.020 + 0.171 × 40 = 18.020 + 6.84."
+  },
+  {
+    "chapter": 6,
+    "group": "Predictions and coefficients",
+    "prompt": "A model predicts respondents' weekly work, school, and commuting hours from their partners' weekly hours. The slope is 0.171. Explain the slope in the units of this model.",
+    "hint": "State what happens to the predicted response when the predictor increases by one unit.",
+    "solution": "For each additional weekly hour reported by the partner, the model predicts 0.171 more weekly hours for the respondent, on average. The coefficient describes prediction in this fitted relationship."
+  },
+  {
+    "chapter": 6,
+    "group": "Predictions and coefficients",
+    "prompt": "A regression predicts a man's body-fat percentage from abdomen circumference in centimeters. The equation has an intercept. Why would it be misleading to give that intercept a practical interpretation in this context?",
+    "hint": "Identify the predictor value represented by the intercept.",
+    "solution": "The intercept would be the predicted body-fat percentage at an abdomen circumference of zero centimeters. That is not a possible measurement for this population. The line needs an intercept mathematically, but its value does not describe a realistic observation."
+  },
+  {
+    "chapter": 7,
+    "group": "Probability from observed counts",
+    "prompt": "A child-care survey includes 2,035 respondents. Of these, 1,306 are recorded as female. Choose one of these records at random, with every record equally likely. What is the approximate chance that the selected record is for a female respondent?",
+    "hint": "Use the number of qualifying records over the total number of equally likely records.",
+    "choices": [
+      {
+        "text": "0.3582",
+        "feedback": "0.3582 is the complementary share."
+      },
+      {
+        "text": "0.6418",
+        "feedback": ""
+      },
+      {
+        "text": "0.1306",
+        "feedback": "0.1306 does not use the number of equally likely records as the denominator."
+      }
+    ],
+    "correct": 1,
+    "short": "0.6418, or about 64.18%.",
+    "solution": "Divide the 1,306 qualifying records by the total of 2,035."
+  },
+  {
+    "chapter": 7,
+    "group": "Probability from observed counts",
+    "prompt": "Among male respondents in a child-care survey, 15.6% of households received child-care assistance. Receipt and nonreceipt are the two recorded outcomes for this group. If you select a record at random from that group, what is the chance that the household did not receive assistance? Explain how you found it.",
+    "hint": "The two outcome categories together account for the entire specified group.",
+    "solution": "The share is 100% − 15.6% = 84.4%, corresponding to a probability of .844 for an equally likely draw from this group. The complement uses the same group denominator as the given rate."
+  },
+  {
+    "chapter": 8,
+    "group": "Normal probabilities and percentiles",
+    "prompt": "Model social-support scores using a normal distribution with mean 3.63 and SD 1.008. What percentile does a score of 3 correspond to under this model? Use the left-tail lookup below and explain the calculation.",
+    "hint": "Use the score's position relative to the mean to decide which row applies.",
+    "evidence": {
+      "caption": "Standard normal left-tail areas",
+      "headers": [
+        "Standard score",
+        "Area to its left"
+      ],
+      "rows": [
+        [
+          "−0.625",
+          "0.2660"
+        ],
+        [
+          "0",
+          "0.5000"
+        ],
+        [
+          "+0.625",
+          "0.7340"
+        ]
+      ]
+    },
+    "solution": "First standardize 3. Compute (3 − 3.63) ÷ 1.008 = −0.625. The left-tail area for that z-score is 0.2660, so the score is at about the 26.6th percentile under the normal model."
+  },
+  {
+    "chapter": 8,
+    "group": "Normal probabilities and percentiles",
+    "prompt": "Use a normal model with mean 3.63 and SD 1.008 for social-support scores. The standard normal score with 15% below it is about −1.036. What is the corresponding raw score, rounded to two decimals?",
+    "hint": "The 15th percentile lies below the mean. Convert the standardized distance to the original scale.",
+    "choices": [
+      {
+        "text": "2.59",
+        "feedback": ""
+      },
+      {
+        "text": "3.63",
+        "feedback": "3.63 is the mean and 50th percentile of this normal model."
+      },
+      {
+        "text": "4.67",
+        "feedback": "4.67 uses a positive distance and lands near the 85th percentile."
+      }
+    ],
+    "correct": 0,
+    "short": "2.59.",
+    "solution": "Compute 3.63 + (−1.036)(1.008) ≈ 2.5857. A less precise z-table value of −1.04 gives 2.58, a reasonable alternate estimate."
   },
   {
     "chapter": 9,
     "group": "Sampling distributions",
-    "anchor": "exercise-9.4",
-    "citation": "Exercise 9.4 · part c",
-    "prompt": "A normal population has standard deviation 100. What is the standard error of the mean from samples of size 30?",
-    "hint": "Divide the population standard deviation by the square root of the sample size.",
+    "prompt": "In a population of children, the number of Christmas gifts received has mean 6.5 and SD 3. For a random sample of 50 children, what is the standard error of the average number of gifts?",
+    "hint": "Use the square root of the sample size when converting the population SD to the spread of sample means.",
     "choices": [
       {
-        "text": "33.33",
-        "feedback": "This corresponds to samples of size nine in the later part of the exercise."
+        "text": "3 gifts",
+        "feedback": "3 is the SD of individual observations."
       },
       {
-        "text": "100",
-        "feedback": "This is the population standard deviation, before dividing by the square root."
+        "text": "About 0.424 gifts",
+        "feedback": ""
       },
       {
-        "text": "18.26",
+        "text": "0.060 gifts",
+        "feedback": "0.060 results from dividing by 50 instead of by √50."
+      }
+    ],
+    "correct": 1,
+    "short": "About 0.424 gifts.",
+    "solution": "The standard error of the sample mean is 3 ÷ √50 ≈ 0.424."
+  },
+  {
+    "chapter": 9,
+    "group": "Sampling distributions",
+    "prompt": "Adults in a metropolitan area send an average of 40 text messages per day, with a population SD of 35 messages. Imagine repeatedly drawing independent random samples of 30 adults and calculating the average for each sample. Describe the approximate shape, mean, and SD of those sample averages.",
+    "hint": "The distribution of averages has the same center as the population. Its spread is the standard error.",
+    "solution": "Using the central limit theorem approximation for this exercise, the sample averages have an approximately normal distribution, centered at 40 messages per day. The standard error is 35 ÷ √30 ≈ 6.39 messages per day."
+  },
+  {
+    "chapter": 11,
+    "group": "Hypothesis tests",
+    "prompt": "A one-sided t-test asks whether parents in the United States average more than 20 weekly hours of work, school, and commuting. The null mean is 20 hours. The reported p-value is less than .001 and the threshold is .05. Which conclusion is supported?",
+    "hint": "Compare the p-value with the threshold, and keep the conclusion about the population mean.",
+    "choices": [
+      {
+        "text": "Reject the null. The data support a population mean greater than 20 hours.",
+        "feedback": ""
+      },
+      {
+        "text": "Fail to reject. The p-value is too small to interpret.",
+        "feedback": "A small p-value is evidence against the null in this test."
+      },
+      {
+        "text": "Reject the null. Every parent reports more than 20 hours.",
+        "feedback": "A conclusion about the population mean does not describe every individual's response."
+      }
+    ],
+    "correct": 0,
+    "short": "Reject the null and conclude the data support a mean above 20 hours.",
+    "solution": "The p-value is below .05 and the stated alternative is greater than 20."
+  },
+  {
+    "chapter": 11,
+    "group": "Paired data",
+    "prompt": "A study compares reaction times after a slow-running session and a control session using a paired t-test. Which collection method explains why this procedure is appropriate?",
+    "hint": "A paired analysis starts from two matched measurements for each unit.",
+    "choices": [
+      {
+        "text": "A separate group of participants was recruited for each session.",
+        "feedback": "Separate groups would give independent observations, provided there is no other matching."
+      },
+      {
+        "text": "Each participant provided only a slow-running measurement.",
+        "feedback": "A single measurement per person cannot produce a within-person session difference."
+      },
+      {
+        "text": "Each participant did both sessions and provided a reaction-time measurement after each one.",
         "feedback": ""
       }
     ],
     "correct": 2,
-    "short": "The standard error is approximately 18.26.",
-    "solution": "The sample mean has standard error 100 / √30, approximately 18.26."
-  },
-  {
-    "chapter": 9,
-    "group": "Chapter review",
-    "anchor": "exercise-9.6",
-    "citation": "Exercise 9.6 · part 1",
-    "prompt": "Describe the sampling distribution of means from samples of 64 when the population is negatively skewed with mean 100 and standard deviation 10.",
-    "hint": "Consider what remains equal to the population parameter and what gets divided by √64.",
-    "solution": "The worked solution uses an approximately normal sampling distribution, with mean 100 and standard error 10 / √64 = 1.25."
+    "short": "Each participant did both sessions.",
+    "solution": "The comparison can use each person's difference between sessions."
   },
   {
     "chapter": 11,
-    "group": "One-sample t-tests",
-    "anchor": "exercise-11.2",
-    "citation": "Exercise 11.2 · parts c–d",
-    "prompt": "The one-sample reading-comprehension test reports p = .083 at α = .05. What decision follows?",
-    "hint": "Compare .083 to the significance threshold.",
-    "choices": [
-      {
-        "text": "Reject the null",
-        "feedback": "The p-value is greater than the threshold."
-      },
-      {
-        "text": "Do not reject the null",
-        "feedback": ""
-      }
-    ],
-    "correct": 1,
-    "short": "Do not reject the null at α = .05.",
-    "solution": "The exercise gives p = .083, which exceeds .05. The test does not establish that the population mean differs from 75."
-  },
-  {
-    "chapter": 11,
-    "group": "Paired samples",
-    "anchor": "exercise-11.26",
-    "citation": "Exercise 11.26 · part a",
-    "prompt": "Why is a paired samples t-test appropriate when comparing eighth- and twelfth-grade science achievement in the NELS exercise?",
-    "hint": "Identify whether the two scores are from different groups or the same people.",
-    "solution": "The same students contribute scores at both times. A paired t-test is equivalent to a one-sample t-test on the students’ individual difference scores."
-  },
-  {
-    "chapter": 11,
-    "group": "Independent samples",
-    "anchor": "exercise-11.13",
-    "citation": "Exercise 11.13 · parts b–c",
-    "prompt": "What does the reported confidence interval (4.95, 13.03) imply about mean IQ by placement type in the Learndis exercise?",
-    "hint": "For a difference, ask whether zero lies inside the interval.",
-    "solution": "The interval excludes zero. The exercise reports a higher mean for the resource-room group (84.83) than for the self-contained classroom group (75.85)."
-  },
-  {
-    "chapter": 11,
-    "group": "Chapter review",
-    "anchor": "exercise-11.1",
-    "citation": "Exercise 11.1 · part a",
-    "prompt": "Why does the worked IQ exercise use a t procedure when estimating the mean for children with learning disabilities?",
-    "hint": "Distinguish the all-students population standard deviation from the standard deviation for this group.",
-    "choices": [
-      {
-        "text": "The children’s population standard deviation is known to be 15.",
-        "feedback": "The exercise explicitly says not to assume 15 for these children."
-      },
-      {
-        "text": "The group’s population standard deviation is estimated from the sample.",
-        "feedback": ""
-      }
-    ],
-    "correct": 1,
-    "short": "The population standard deviation is estimated.",
-    "solution": "The reported value 15 applies to the broader population. For the population of interest, the solution uses the sample variability in a t procedure."
+    "group": "Paired data",
+    "prompt": "A survey compares respondents' weekly work, school, and commuting time with that of their partners. The 95% confidence interval for the population mean difference, partner minus respondent , is 7.47 to 10.20 hours. What does the interval establish for a two-sided test of equal population means at α = .05? Interpret the direction in context.",
+    "hint": "Under equal population means, the difference would be zero. Compare zero with the two endpoints.",
+    "solution": "The interval excludes zero, so reject equality in the two-sided test at .05. Both bounds are positive on the partner-minus-respondent scale. The estimated population mean for partners is 7.47 to 10.20 weekly hours higher."
   },
   {
     "chapter": 13,
-    "group": "Comparing group means",
-    "anchor": "exercise-13.2",
-    "citation": "Exercise 13.2 · part a",
-    "prompt": "Which method compares mean self-concept for the urban, suburban, and rural groups in the NELS exercise?",
-    "hint": "Count the independent groups.",
+    "group": "One-way ANOVA",
+    "prompt": "A student survey records academic year, the number of AP courses taken in high school, and ratings of two statements about statistics. Treat the agreement ratings as quantitative, as in the course analysis. Which research question calls for a one-way ANOVA?",
+    "hint": "Look for one quantitative outcome compared across separate groups defined by one categorical variable.",
     "choices": [
       {
-        "text": "An independent samples t-test",
-        "feedback": "A two-sample t-test would compare two independent groups, not all three at once."
-      },
-      {
-        "text": "A one-way ANOVA",
+        "text": "Does average agreement that statistics will be useful in a profession vary across the four academic-year groups?",
         "feedback": ""
       },
       {
-        "text": "A paired samples t-test",
-        "feedback": "The groups do not represent matched observations from the same individuals."
+        "text": "Is the average number of AP courses taken above two across all respondents?",
+        "feedback": "Comparing one mean with a fixed value is a one-sample test."
+      },
+      {
+        "text": "Do the same students average different ratings on the two statistics statements?",
+        "feedback": "Comparing two ratings from the same respondents calls for a paired analysis."
       }
     ],
-    "correct": 1,
-    "short": "A one-way ANOVA compares the three groups.",
-    "solution": "The outcome is quantitative and the three urbanicity groups are independent. ANOVA tests whether their population means are all equal."
+    "correct": 0,
+    "short": "Use ANOVA to compare the agreement rating across the academic-year groups.",
+    "solution": "There is one factor with four independent groups and one quantitative outcome."
   },
   {
     "chapter": 13,
-    "group": "Chapter review",
-    "anchor": "exercise-13.1",
-    "citation": "Exercise 13.1 · parts f–h",
-    "prompt": "The high-school program ANOVA reports p < .001. What conclusion follows at α = .05?",
-    "hint": "The null hypothesis asserts that all program means are equal.",
-    "solution": "Reject the null at .05. The exercise finds evidence that average eighth-grade math achievement varies by high-school program type."
-  },
-  {
-    "chapter": 13,
-    "group": "Chapter review",
-    "anchor": "exercise-13.2",
-    "citation": "Exercise 13.2 · parts d–e",
-    "prompt": "In the urbanicity ANOVA, interpret the result p = .023 and the reported 1.5% of explained variance.",
-    "hint": "Separate statistical evidence from the reported size of the effect.",
-    "solution": "At α = .05 the exercise finds evidence that mean self-concept varies by urbanicity. It explains about 1.5% of the variance, a small effect in the published solution."
+    "group": "One-way ANOVA",
+    "prompt": "An analysis compares personal spirituality scores among ever-divorced people in Central Alberta by their current marital status. The one-way ANOVA gives p = .007, with 20.955 between-group sum of squares and 344.147 total sum of squares. At α = .05, what conclusion can you draw about the group means? Estimate and interpret the share of variation explained by marital status.",
+    "hint": "Compare the p-value with .05. For the share explained, divide between-group variation by total variation.",
+    "solution": "Because .007 is below .05, reject the null that all group means are equal. The analysis gives evidence that average spirituality differs somewhere among the marital-status groups. The explained share is 20.955 ÷ 344.147 ≈ .061, or about 6%. That is a small effect here. The omnibus result does not identify which pairs of means differ."
   }
 ]

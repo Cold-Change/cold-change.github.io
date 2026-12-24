@@ -165,12 +165,14 @@ def read_questions():
         chapter = entry["chapter"]
         if chapter not in CHAPTERS:
             raise ValueError(f"Unexpected practice chapter {chapter}")
-        source = entry.get("source", f"{FILES}/homework/chapter_{chapter}.html")
-        page = soup_for(source)
-        if not page.find(id=entry["anchor"]):
-            raise ValueError(f"Missing practice source {source}#{entry['anchor']}")
-        if not all(entry.get(field) for field in ("group", "citation", "prompt", "hint", "solution")):
+        if not all(entry.get(field) for field in ("group", "prompt", "hint", "solution")):
             raise ValueError(f"Incomplete practice item in chapter {chapter}")
+        evidence = entry.get("evidence")
+        if evidence is not None:
+            headers = evidence["headers"]
+            rows = evidence["rows"]
+            if not evidence.get("caption") or not headers or not rows or any(len(row) != len(headers) for row in rows):
+                raise ValueError(f"Invalid practice evidence table in chapter {chapter}")
         choices = entry.get("choices")
         if choices is not None:
             correct = entry.get("correct")
@@ -180,8 +182,6 @@ def read_questions():
                 raise ValueError(f"Invalid practice choices in chapter {chapter}")
             if any(not choice.get("feedback") for index, choice in enumerate(choices) if index != correct):
                 raise ValueError(f"Missing incorrect-choice feedback in chapter {chapter}")
-        fragment = "#/" if source.endswith("_slide.html") else "#"
-        entry["source"] = path_url(source) + fragment + quote(entry["anchor"], safe=".")
         chapters[chapter][entry["group"]].append(entry)
     for chapter in CHAPTERS:
         formats = {bool(entry.get("choices")) for group in chapters[chapter].values() for entry in group}
