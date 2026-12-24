@@ -7,10 +7,9 @@ import random
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPConnection, HTTPSConnection
 from math import ceil
-from urllib.error import HTTPError
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.parse import urljoin, urlsplit
 
 
 SESSIONS = 60
@@ -21,41 +20,46 @@ DATA = "/dataset/AllCountries.csv"
 HEAVY = "/topics/Intro_to_Inferential.html"
 
 
-class SameOriginRedirect(HTTPRedirectHandler):
-    def redirect_request(self, request, file, code, message, headers, new_url):
-        previous = urlsplit(request.full_url)
-        target = urlsplit(new_url)
-        if (target.scheme, target.netloc) != (previous.scheme, previous.netloc):
-            return None
-        return super().redirect_request(request, file, code, message, headers, new_url)
-
-
 class Session:
     def __init__(self, origin, credentials):
         self.origin = origin
-        self.http = build_opener(SameOriginRedirect)
+        address = urlsplit(origin)
+        protocol = HTTPSConnection if address.scheme == "https" else HTTPConnection
+        self.http = protocol(address.hostname, address.port, timeout=20)
         self.credentials = credentials
         self.cache = {}
         self.latencies = []
+
+    def request(self, path, headers):
+        for _ in range(5):
+            self.http.request("GET", path, headers=headers)
+            response = self.http.getresponse()
+            if response.status not in {301, 302, 307, 308}:
+                return response
+            location = urljoin(self.origin + path, response.getheader("Location", ""))
+            response.read()
+            if not location.startswith(self.origin + "/"):
+                raise ValueError(f"Off-origin redirect while requesting {path}")
+            path = location.removeprefix(self.origin)
+        raise ValueError("Too many redirects")
 
     def fetch(self, path, *, warm=False, measure=True):
         start = time.perf_counter()
         headers = dict(self.credentials)
         if warm and path in self.cache:
             headers["If-Modified-Since"] = self.cache[path]
-        try:
-            with self.http.open(Request(self.origin + path, headers=headers), timeout=20) as response:
+        with self.request(path, headers) as response:
+            if response.status == 200:
                 downloaded = 0
                 while (block := response.read(65536)):
                     downloaded += len(block)
-                expected = response.headers.get("Content-Length")
+                expected = response.getheader("Content-Length")
                 if downloaded == 0 or expected is not None and downloaded != int(expected):
                     raise ValueError(f"Incomplete response for {path}")
-                if modified := response.headers.get("Last-Modified"):
+                if modified := response.getheader("Last-Modified"):
                     self.cache[path] = modified
-        except HTTPError as error:
-            if error.code != 304 or "If-Modified-Since" not in headers:
-                raise
+            elif response.status != 304 or "If-Modified-Since" not in headers:
+                raise ValueError(f"Unexpected HTTP {response.status} for {path}")
         elapsed = time.perf_counter() - start
         if measure:
             self.latencies.append(elapsed)
@@ -129,7 +133,10 @@ if __name__ == "__main__":
     secret = os.environ.get("STAT117_ACCESS_CLIENT_SECRET")
     if bool(client_id) != bool(secret):
         parser.error("Supply both Access service token values or neither")
-    if client_id and urlsplit(args.url).scheme != "https":
+    address = urlsplit(args.url.rstrip("/"))
+    if address.scheme not in {"http", "https"} or not address.hostname or address.path or address.username or address.query or address.fragment:
+        parser.error("Use an HTTP(S) origin without credentials or a path")
+    if client_id and address.scheme != "https":
         parser.error("An Access service token requires an HTTPS staging origin")
     credentials = {"CF-Access-Client-Id": client_id, "CF-Access-Client-Secret": secret} if client_id else {}
     exercise(args.url.rstrip("/"), args.seconds, credentials)
