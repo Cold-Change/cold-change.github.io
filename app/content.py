@@ -124,7 +124,7 @@ def read_syllabus():
                          "chapters": number_list(f"{topic} {assessment}")})
     if not schedule:
         raise ValueError("No dated rows in the Spring syllabus schedule")
-    final = re.search(r"^\*\*Optional final exam \(estimated\)\.\*\*\s*(.+)$", source, re.M)
+    final = re.search(r"^\*\*Optional final exam\.\*\*[ \t]+(.+)$", source, re.M)
     syllabus = soup_for(SYLLABUS)
     main = syllabus.find("main")
     materials = main.find("a", string="weekly modules")
@@ -144,7 +144,7 @@ def read_syllabus():
         if text.startswith("Drew calendar dates."):
             calendar_notes = str(child)
             child.decompose()
-        elif child.name in {"header", "table"} or text.startswith(("Download the Spring", "Optional final exam (estimated).")):
+        elif child.name in {"header", "table"} or text.startswith(("Download the Spring", "Optional final exam (estimated).", "Optional final exam.")):
             child.decompose()
     pdfs = list((DOCS / COURSE).glob(f"SP{year}*_syllabus.pdf"))
     if len(pdfs) != 1:
