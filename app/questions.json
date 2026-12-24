@@ -1,0 +1,568 @@
+[
+  {
+    "chapter": 1,
+    "group": "Variables and measurement",
+    "source": "teaching/STAT117/course_documents/all_lectures/chapter_1_slide.html",
+    "anchor": "measure-type-examples",
+    "citation": "Lecture · Measure type examples",
+    "prompt": "School type in eighth grade is coded 1 for public, 2 for private religious, and 3 for private non-religious. What is the level of measurement?",
+    "hint": "Do the numbers measure a quantity or name a category?",
+    "choices": [
+      {
+        "text": "Nominal",
+        "feedback": ""
+      },
+      {
+        "text": "Ordinal",
+        "feedback": "The school types have no natural ranking."
+      },
+      {
+        "text": "Continuous",
+        "feedback": "The numbers are category codes, not measurements on a scale."
+      }
+    ],
+    "correct": 0,
+    "short": "School type is nominal.",
+    "solution": "The numeric codes distinguish three categories. Reassigning the codes leaves the school types unchanged, so their numeric order carries no meaning."
+  },
+  {
+    "chapter": 1,
+    "group": "Chapter review",
+    "anchor": "exercise-1.6",
+    "citation": "Exercise 1.6 · parts a–c",
+    "prompt": "A student survey records age in years, the type of extracurricular activity, and time spent in ordered ranges. Identify the level of measurement for each variable.",
+    "hint": "Consider whether each set of values gives a measured quantity, a label, or a rank.",
+    "solution": "AGE is continuous in the exercise. EXTRAC is nominal because activity types are unordered. TIME is ordinal because the coding groups hours into ordered ranges."
+  },
+  {
+    "chapter": 1,
+    "group": "Chapter review",
+    "anchor": "exercise-1.8",
+    "citation": "Exercise 1.8 · part a",
+    "prompt": "CURSMOKE1 is coded 0 for no and 1 for yes. How is it classified in the Framingham exercise?",
+    "hint": "How many possible categories does the variable have?",
+    "choices": [
+      {
+        "text": "Continuous",
+        "feedback": "The numbers label responses; neither gives an amount of smoking."
+      },
+      {
+        "text": "Dichotomous",
+        "feedback": ""
+      },
+      {
+        "text": "Ordinal",
+        "feedback": "The values distinguish two response categories rather than ranked amounts."
+      }
+    ],
+    "correct": 1,
+    "short": "CURSMOKE1 is dichotomous.",
+    "solution": "The two possible outcomes are no and yes. The 0 and 1 codes label those outcomes."
+  },
+  {
+    "chapter": 2,
+    "group": "Frequency distributions",
+    "anchor": "exercise-2.1",
+    "citation": "Exercise 2.1 · part a",
+    "prompt": "In the NELS ABSENT12 frequency distribution, how many students were absent 3–6 times?",
+    "hint": "Read the frequency for the whole interval, not a single value.",
+    "choices": [
+      {
+        "text": "45",
+        "feedback": "That is the estimated frequency for exactly three absences under an additional assumption."
+      },
+      {
+        "text": "180",
+        "feedback": ""
+      },
+      {
+        "text": "36",
+        "feedback": "That is the percentage (36%), not the number of students."
+      }
+    ],
+    "correct": 1,
+    "short": "The interval contains 180 students.",
+    "solution": "The 3–6 category has frequency 180. This is 36% of the 500 cases."
+  },
+  {
+    "chapter": 2,
+    "group": "Frequency distributions",
+    "anchor": "exercise-2.1",
+    "citation": "Exercise 2.1 · part b",
+    "prompt": "Can the frequency table tell you exactly how many NELS students were absent three times?",
+    "hint": "Check whether the table lists 3 separately or groups it with other values.",
+    "solution": "The exact count is unavailable because 3 through 6 are grouped. If the 180 students were equally divided among those four values, the estimate would be 45."
+  },
+  {
+    "chapter": 2,
+    "group": "Chapter review",
+    "anchor": "exercise-2.2",
+    "citation": "Exercise 2.2 · part d",
+    "prompt": "Why is the cumulative percent for the NELS variable PARMARL8 not meaningful?",
+    "hint": "Ask what ordering marital-status codes imply.",
+    "solution": "PARMARL8 is nominal. The marital-status categories have no inherent order, so a cumulative sum depends on an arbitrary coding order."
+  },
+  {
+    "chapter": 3,
+    "group": "Center and spread",
+    "anchor": "exercise-3.9",
+    "citation": "Exercise 3.9",
+    "prompt": "What is the interquartile range of eighth-grade self-concept (SLFCNC08) in the worked NELS exercise?",
+    "hint": "Choose the statistic for the middle half of the distribution.",
+    "choices": [
+      {
+        "text": "32",
+        "feedback": "That is the full range in the exercise."
+      },
+      {
+        "text": "5.97",
+        "feedback": "That is the reported standard deviation."
+      },
+      {
+        "text": "9",
+        "feedback": ""
+      }
+    ],
+    "correct": 2,
+    "short": "The interquartile range is 9.",
+    "solution": "The IQR measures the distance from the 25th to the 75th percentile. The worked summary gives IQR 9, range 32, and SD 5.97."
+  },
+  {
+    "chapter": 3,
+    "group": "Shape and comparisons",
+    "anchor": "exercise-3.10",
+    "citation": "Exercise 3.10 · parts a–b",
+    "prompt": "Which measure of center is used to compare NELS math achievement by family computer ownership, and why?",
+    "hint": "Look at the shape of the two distributions before choosing a statistic.",
+    "solution": "The worked solution uses medians because both distributions are negatively skewed. The median is 59.01 for students whose family owned a computer and 55.76 for students whose family did not."
+  },
+  {
+    "chapter": 3,
+    "group": "Chapter review",
+    "anchor": "exercise-3.12",
+    "citation": "Exercise 3.12 · part a",
+    "prompt": "Are eighth-grade or twelfth-grade NELS self-concept scores more severely skewed? Support your answer with the reported statistics.",
+    "hint": "Compare the magnitudes and signs of the skewness ratios.",
+    "solution": "Both are negatively skewed. The eighth-grade ratio is −2.62 and the twelfth-grade ratio is −3.52, so the twelfth-grade distribution is more severely negatively skewed."
+  },
+  {
+    "chapter": 4,
+    "group": "Linear transformations",
+    "anchor": "exercise-4.1",
+    "citation": "Exercise 4.1 · part d",
+    "prompt": "If every value in a distribution with mean 5 has the constant 6 added, what is the new mean?",
+    "hint": "The entire distribution shifts by the same amount.",
+    "choices": [
+      {
+        "text": "15",
+        "feedback": "That would triple the mean of 5, a different transformation."
+      },
+      {
+        "text": "11",
+        "feedback": ""
+      },
+      {
+        "text": "5",
+        "feedback": "Adding a constant leaves spread unchanged, but it shifts the mean."
+      }
+    ],
+    "correct": 1,
+    "short": "The new mean is 11.",
+    "solution": "With no scaling, the mean increases by exactly the constant added to every value: 5 + 6 = 11."
+  },
+  {
+    "chapter": 4,
+    "group": "Linear transformations",
+    "anchor": "exercise-4.8",
+    "citation": "Exercise 4.8",
+    "prompt": "SEX is coded 1 for men and 2 for women. How do you interpret its mean of 1.5 as a proportion of women?",
+    "hint": "Convert the codes from 1 and 2 to 0 and 1.",
+    "solution": "Subtract 1 from every value. The recoded mean is 1.5 − 1 = 0.5. The ones now represent women, so 50% of the respondents are women."
+  },
+  {
+    "chapter": 4,
+    "group": "Z-scores",
+    "anchor": "exercise-4.9",
+    "citation": "Exercise 4.9 · part b",
+    "prompt": "In the worked NELS FAMSIZE exercise, what is the z-score for a household of six?",
+    "hint": "Use the standardized value for the six-person household, not another part of the exercise.",
+    "choices": [
+      {
+        "text": "−1.28",
+        "feedback": "This is the supplied z-score for the approximately three-person household."
+      },
+      {
+        "text": "31",
+        "feedback": "This is the count of outliers in the exercise."
+      },
+      {
+        "text": "0.99",
+        "feedback": ""
+      }
+    ],
+    "correct": 2,
+    "short": "The z-score is approximately 0.99.",
+    "solution": "The solution reports a z-score of 0.99 for six members, about one standard deviation above the mean."
+  },
+  {
+    "chapter": 4,
+    "group": "Z-scores",
+    "source": "teaching/STAT117/course_documents/all_lectures/chapter_4_slide.html",
+    "anchor": "z-scores-and-outliers",
+    "citation": "Lecture · Z-scores and outliers",
+    "prompt": "In the slide’s NELS SES example, the mean is 18.4 and standard deviation is 6.92. What raw score corresponds to z = −0.5?",
+    "hint": "Multiply z by the standard deviation, then add the mean.",
+    "solution": "Raw score = 18.4 + (−0.5 × 6.92) = 14.94."
+  },
+  {
+    "chapter": 4,
+    "group": "Chapter review",
+    "anchor": "exercise-4.11",
+    "citation": "Exercise 4.11 · parts d–e",
+    "prompt": "Using the solution for UNITENGL and UNITMATH, is 5.5 years more unusual for English or math? Use both the z-scores and cumulative percentages.",
+    "hint": "Compare how far each value sits above its own distribution’s center.",
+    "solution": "Both measures place 5.5 years farther into the upper tail for math. The z-scores are 2.07 for English and 2.31 for math. The cumulative percentages are 98.2% for English and 99.0% for math."
+  },
+  {
+    "chapter": 5,
+    "group": "Scatterplots and correlation",
+    "anchor": "exercise-5.1",
+    "citation": "Exercise 5.1",
+    "prompt": "Why might a correlation be an incomplete summary of the relationship between PERTAK and SAT Writing scores in the States dataset?",
+    "hint": "Look for curvature rather than relying on the sign of a single statistic.",
+    "solution": "The solution identifies a linear component, but the scatterplot suggests that a simple curve represents the pattern better than a straight line."
+  },
+  {
+    "chapter": 5,
+    "group": "Scatterplots and correlation",
+    "source": "teaching/STAT117/course_documents/all_lectures/chapter_5_slide.html",
+    "anchor": "exercise",
+    "citation": "Lecture · AllCountries exercise",
+    "prompt": "Internet access and life expectancy have Pearson r = 0.812 in the slide’s AllCountries example. Which interpretation fits?",
+    "hint": "The sign describes direction and the magnitude describes strength.",
+    "choices": [
+      {
+        "text": "A strong positive linear relationship",
+        "feedback": ""
+      },
+      {
+        "text": "A strong negative linear relationship",
+        "feedback": "The reported correlation is positive."
+      },
+      {
+        "text": "A negligible linear relationship",
+        "feedback": "The reported magnitude is not close to zero."
+      }
+    ],
+    "correct": 0,
+    "short": "The relationship is strong and positive.",
+    "solution": "Countries with greater internet access tend to have higher life expectancy in the example. The reported correlation describes a linear association."
+  },
+  {
+    "chapter": 5,
+    "group": "Chapter review",
+    "anchor": "exercise-5.3",
+    "citation": "Exercise 5.3",
+    "prompt": "Rank the States dataset relationships of SAT Critical Reading with SAT Math, percent taking the SAT, and student–teacher ratio from strongest to weakest.",
+    "hint": "Use the scatterplots and compare the clarity of the linear patterns.",
+    "solution": "The published solution ranks SAT Math first, percent taking the SAT second, and student–teacher ratio last."
+  },
+  {
+    "chapter": 5,
+    "group": "Chapter review",
+    "anchor": "exercise-5.6",
+    "citation": "Exercise 5.6",
+    "prompt": "Which of the three explanatory variables has the strongest correlation with educational expenditure per pupil in the worked States exercise?",
+    "hint": "Compare absolute values; a negative correlation can be strong.",
+    "choices": [
+      {
+        "text": "Average SAT verbal score",
+        "feedback": "The magnitude is .25, smaller than the strongest magnitude."
+      },
+      {
+        "text": "Teacher salary",
+        "feedback": ""
+      },
+      {
+        "text": "Student–teacher ratio",
+        "feedback": "The magnitude is .48, smaller than the strongest magnitude."
+      }
+    ],
+    "correct": 1,
+    "short": "Teacher salary has the strongest correlation.",
+    "solution": "The worked correlations are .72 for salary, −.25 for verbal scores, and −.48 for student–teacher ratio."
+  },
+  {
+    "chapter": 6,
+    "group": "Predictions",
+    "anchor": "exercise-6.1",
+    "citation": "Exercise 6.1 · part 5",
+    "prompt": "For the worked States model, predicted expenditure = 0.276 × teacher salary − 3,372.988. What is predicted at a salary of $40,000?",
+    "hint": "Substitute 40,000 for the predictor before applying the intercept.",
+    "choices": [
+      {
+        "text": "$11,040",
+        "feedback": "That is the product before subtracting the intercept."
+      },
+      {
+        "text": "$7,667.01",
+        "feedback": ""
+      },
+      {
+        "text": "$3,372.99",
+        "feedback": "That is the magnitude of the intercept, not the prediction."
+      }
+    ],
+    "correct": 1,
+    "short": "The model predicts $7,667.01.",
+    "solution": "The product is $11,040. Subtracting $3,372.988 yields $7,667.012, which rounds to $7,667.01."
+  },
+  {
+    "chapter": 6,
+    "group": "Interpreting a model",
+    "anchor": "exercise-6.3",
+    "citation": "Exercise 6.3 · part 3",
+    "prompt": "In the NELS model predicting twelfth-grade math achievement from SES, what does the slope 0.368 mean?",
+    "hint": "State the change in the predicted outcome for a one-unit change in the predictor.",
+    "solution": "Each one-point increase in SES is associated with an average increase of 0.368 points in twelfth-grade math achievement."
+  },
+  {
+    "chapter": 6,
+    "group": "Chapter review",
+    "anchor": "exercise-6.1",
+    "citation": "Exercise 6.1 · part 6",
+    "prompt": "Why does the worked States exercise decline to predict spending at a teacher salary of $80,000?",
+    "hint": "Compare the requested predictor with the range used to fit the model.",
+    "solution": "The value $80,000 is well beyond the largest teacher salary in those data, so the prediction would extrapolate outside the range described by the exercise."
+  },
+  {
+    "chapter": 7,
+    "group": "Basic probability",
+    "anchor": "exercise-7.1",
+    "citation": "Exercise 7.1 · part a",
+    "prompt": "In the NELS EDEXPECT exercise, what is the approximate probability that a randomly chosen student expects to earn a bachelor’s degree?",
+    "hint": "Use the 159 bachelor’s-degree responses out of 500.",
+    "choices": [
+      {
+        "text": ".38",
+        "feedback": "This is for a master’s degree in the exercise."
+      },
+      {
+        "text": ".32",
+        "feedback": ""
+      },
+      {
+        "text": ".70",
+        "feedback": "This combines bachelor’s and master’s degrees."
+      }
+    ],
+    "correct": 1,
+    "short": "The probability is approximately .32.",
+    "solution": "Divide the number of bachelor’s responses, 159, by the total of 500. This gives .318, rounded to .32."
+  },
+  {
+    "chapter": 7,
+    "group": "Chapter review",
+    "anchor": "exercise-7.1",
+    "citation": "Exercise 7.1 · parts c–d",
+    "prompt": "Using the rounded probabilities in Exercise 7.1, find the chance of expecting either a bachelor’s or master’s degree, and the chance of expecting something other than a bachelor’s degree.",
+    "hint": "Apply the addition rule to the two distinct categories and the complement rule to the second question.",
+    "solution": "The categories are disjoint, so the first answer is .32 + .38 = .70. The second answer is 1 − .32 = .68."
+  },
+  {
+    "chapter": 8,
+    "group": "Standard normal areas",
+    "anchor": "exercise-8.14",
+    "citation": "Exercise 8.14 · part 1",
+    "prompt": "For a standard normal score, what is approximately the probability of being above z = 1.36?",
+    "hint": "The area above this positive z-score is the smaller tail.",
+    "choices": [
+      {
+        "text": ".91",
+        "feedback": "That is the probability below z = 1.36."
+      },
+      {
+        "text": ".09",
+        "feedback": ""
+      },
+      {
+        "text": ".02",
+        "feedback": "That is the area below z = −2.08 in a different part of the exercise."
+      }
+    ],
+    "correct": 1,
+    "short": "The upper tail is approximately .09.",
+    "solution": "The exercise gives approximately .91 below 1.36, leaving 1 − .91 = .09 above it."
+  },
+  {
+    "chapter": 8,
+    "group": "Standard normal areas",
+    "anchor": "exercise-8.14",
+    "citation": "Exercise 8.14 · part 5",
+    "prompt": "Find the approximate probability between z = −2.08 and z = 1.36.",
+    "hint": "Subtract the lower cumulative area from the upper cumulative area.",
+    "solution": "The worked areas are .91 below z = 1.36 and .02 below z = −2.08. Their difference is .89."
+  },
+  {
+    "chapter": 8,
+    "group": "Chapter review",
+    "anchor": "exercise-8.19",
+    "citation": "Exercise 8.19 · part 4",
+    "prompt": "A normal distribution has mean 50 and standard deviation 10. What is approximately the probability of scoring below 40?",
+    "hint": "Convert 40 to a standard normal score before finding the lower tail.",
+    "choices": [
+      {
+        "text": ".84",
+        "feedback": "This is the area above 40."
+      },
+      {
+        "text": ".02",
+        "feedback": "The lower tail for z = −1 has more area than .02."
+      },
+      {
+        "text": ".16",
+        "feedback": ""
+      }
+    ],
+    "correct": 2,
+    "short": "The probability below 40 is approximately .16.",
+    "solution": "The z-score is (40 − 50) / 10 = −1. The area below −1 is about .16."
+  },
+  {
+    "chapter": 9,
+    "group": "Sampling distributions",
+    "anchor": "exercise-9.4",
+    "citation": "Exercise 9.4 · part c",
+    "prompt": "A normal population has standard deviation 100. What is the standard error of the mean from samples of size 30?",
+    "hint": "Divide the population standard deviation by the square root of the sample size.",
+    "choices": [
+      {
+        "text": "33.33",
+        "feedback": "This corresponds to samples of size nine in the later part of the exercise."
+      },
+      {
+        "text": "100",
+        "feedback": "This is the population standard deviation, before dividing by the square root."
+      },
+      {
+        "text": "18.26",
+        "feedback": ""
+      }
+    ],
+    "correct": 2,
+    "short": "The standard error is approximately 18.26.",
+    "solution": "The sample mean has standard error 100 / √30, approximately 18.26."
+  },
+  {
+    "chapter": 9,
+    "group": "Chapter review",
+    "anchor": "exercise-9.6",
+    "citation": "Exercise 9.6 · part 1",
+    "prompt": "Describe the sampling distribution of means from samples of 64 when the population is negatively skewed with mean 100 and standard deviation 10.",
+    "hint": "Consider what remains equal to the population parameter and what gets divided by √64.",
+    "solution": "The worked solution uses an approximately normal sampling distribution, with mean 100 and standard error 10 / √64 = 1.25."
+  },
+  {
+    "chapter": 11,
+    "group": "One-sample t-tests",
+    "anchor": "exercise-11.2",
+    "citation": "Exercise 11.2 · parts c–d",
+    "prompt": "The one-sample reading-comprehension test reports p = .083 at α = .05. What decision follows?",
+    "hint": "Compare .083 to the significance threshold.",
+    "choices": [
+      {
+        "text": "Reject the null",
+        "feedback": "The p-value is greater than the threshold."
+      },
+      {
+        "text": "Do not reject the null",
+        "feedback": ""
+      }
+    ],
+    "correct": 1,
+    "short": "Do not reject the null at α = .05.",
+    "solution": "The exercise gives p = .083, which exceeds .05. The test does not establish that the population mean differs from 75."
+  },
+  {
+    "chapter": 11,
+    "group": "Paired samples",
+    "anchor": "exercise-11.26",
+    "citation": "Exercise 11.26 · part a",
+    "prompt": "Why is a paired samples t-test appropriate when comparing eighth- and twelfth-grade science achievement in the NELS exercise?",
+    "hint": "Identify whether the two scores are from different groups or the same people.",
+    "solution": "The same students contribute scores at both times. A paired t-test is equivalent to a one-sample t-test on the students’ individual difference scores."
+  },
+  {
+    "chapter": 11,
+    "group": "Independent samples",
+    "anchor": "exercise-11.13",
+    "citation": "Exercise 11.13 · parts b–c",
+    "prompt": "What does the reported confidence interval (4.95, 13.03) imply about mean IQ by placement type in the Learndis exercise?",
+    "hint": "For a difference, ask whether zero lies inside the interval.",
+    "solution": "The interval excludes zero. The exercise reports a higher mean for the resource-room group (84.83) than for the self-contained classroom group (75.85)."
+  },
+  {
+    "chapter": 11,
+    "group": "Chapter review",
+    "anchor": "exercise-11.1",
+    "citation": "Exercise 11.1 · part a",
+    "prompt": "Why does the worked IQ exercise use a t procedure when estimating the mean for children with learning disabilities?",
+    "hint": "Distinguish the all-students population standard deviation from the standard deviation for this group.",
+    "choices": [
+      {
+        "text": "The children’s population standard deviation is known to be 15.",
+        "feedback": "The exercise explicitly says not to assume 15 for these children."
+      },
+      {
+        "text": "The group’s population standard deviation is estimated from the sample.",
+        "feedback": ""
+      }
+    ],
+    "correct": 1,
+    "short": "The population standard deviation is estimated.",
+    "solution": "The reported value 15 applies to the broader population. For the population of interest, the solution uses the sample variability in a t procedure."
+  },
+  {
+    "chapter": 13,
+    "group": "Comparing group means",
+    "anchor": "exercise-13.2",
+    "citation": "Exercise 13.2 · part a",
+    "prompt": "Which method compares mean self-concept for the urban, suburban, and rural groups in the NELS exercise?",
+    "hint": "Count the independent groups.",
+    "choices": [
+      {
+        "text": "An independent samples t-test",
+        "feedback": "A two-sample t-test would compare two independent groups, not all three at once."
+      },
+      {
+        "text": "A one-way ANOVA",
+        "feedback": ""
+      },
+      {
+        "text": "A paired samples t-test",
+        "feedback": "The groups do not represent matched observations from the same individuals."
+      }
+    ],
+    "correct": 1,
+    "short": "A one-way ANOVA compares the three groups.",
+    "solution": "The outcome is quantitative and the three urbanicity groups are independent. ANOVA tests whether their population means are all equal."
+  },
+  {
+    "chapter": 13,
+    "group": "Chapter review",
+    "anchor": "exercise-13.1",
+    "citation": "Exercise 13.1 · parts f–h",
+    "prompt": "The high-school program ANOVA reports p < .001. What conclusion follows at α = .05?",
+    "hint": "The null hypothesis asserts that all program means are equal.",
+    "solution": "Reject the null at .05. The exercise finds evidence that average eighth-grade math achievement varies by high-school program type."
+  },
+  {
+    "chapter": 13,
+    "group": "Chapter review",
+    "anchor": "exercise-13.2",
+    "citation": "Exercise 13.2 · parts d–e",
+    "prompt": "In the urbanicity ANOVA, interpret the result p = .023 and the reported 1.5% of explained variance.",
+    "hint": "Separate statistical evidence from the reported size of the effect.",
+    "solution": "At α = .05 the exercise finds evidence that mean self-concept varies by urbanicity. It explains about 1.5% of the variance, a small effect in the published solution."
+  }
+]

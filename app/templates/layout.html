@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · STAT 117</title>
+  <script src="/assets/appearance.js"></script>
+  <link rel="stylesheet" href="/assets/course.css">
+  <script src="/assets/course.js" defer></script>
+</head>
+<body>
+  {% include "header.html" %}
+  <main class="main" id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+name: STAT 117 static app
+
+on:
+  push:
+    branches: [main, experimentation]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - run: python -m pip install -r app/requirements.txt
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python app/build.py
+      - name: Test Chromium, Firefox, and WebKit
+        run: |
+          python app/serve.py --port 8770 &
+          preview_pid=$!
+          trap 'kill "$preview_pid"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:8770/ --output /dev/null
+          for engine in chromium firefox webkit; do
+            python app/check_browser.py http://127.0.0.1:8770 --engine "$engine"
+          done
+      - name: Package the validated Pages artifact
+        if: github.ref == 'refs/heads/main' && vars.STAT117_PAGES_ENABLED == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site/stat117
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.STAT117_PAGES_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: stat117-production
+      cancel-in-progress: false
+    steps:
+      - name: Publish approved production build
+        id: publish
+        uses: actions/deploy-pages@v4

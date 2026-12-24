@@ -1,0 +1,10 @@
+{
+  "name": "stat117-pilot",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./_site/stat117",
+    "not_found_handling": "404-page"
+  }
+}

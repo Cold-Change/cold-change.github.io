@@ -1,0 +1,16 @@
+<div class="scroll" role="region" aria-label="Course schedule table" tabindex="0">
+  <table class="schedule">
+    <thead><tr><th scope="col">Date</th><th scope="col">Class topics and work</th><th scope="col">Assessment or note</th></tr></thead>
+    <tbody>
+      {% for row in schedule %}
+      <tr><th scope="row"><time datetime="{{ row.iso }}">{{ row.date }}</time></th>
+        <td>{{ row.topic }}{% if row.chapters %}
+          <div class="row-links">{% for number in row.chapters %}<a href="/chapters/{{ number }}/">Chapter {{ number }}</a>{% endfor %}</div>
+          {% endif %}</td>
+        <td>{{ row.assessment }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if final %}<h2>Optional final exam (estimated)</h2><p>{{ final }}</p>{% endif %}

@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<header class="hero">
+  <h1>Introduction to Statistics</h1>
+  <p class="intro">Study a chapter, open the slides, and try the practice questions.</p>
+  <div class="actions"><a href="/schedule/">Course schedule</a><a href="/syllabus/">Syllabus</a></div>
+</header>
+<section aria-labelledby="chapter-list">
+  <h2 id="chapter-list">Chapters</h2>
+  {% include "search.html" %}
+  <div class="chapter-grid" data-catalog>
+    {% for chapter in chapters %}
+    <a class="card chapter-card" href="{{ chapter.url }}">
+      <p class="chapter-code">Chapter {{ chapter.number }}</p>
+      <h3>{{ chapter.title }}</h3>
+      <p>{{ chapter.summary }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="section course-description" aria-labelledby="about-course">
+  <h2 id="about-course">About the course</h2>
+  {{ description }}
+</section>
+{% endblock %}

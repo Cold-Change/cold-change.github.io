@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% macro items(entries) %}
+<ul class="resource-list">
+  {% for entry in entries %}
+  <li><a href="{{ entry.url }}"{% if entry.download %} download{% endif %}>{{ entry.title }}</a>
+    {% if entry.pdf %}<a class="separate" href="{{ entry.pdf }}" download>Download PDF <span class="visually-hidden">for {{ entry.title }}</span></a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+{% block content %}
+<header class="hero">
+  <h1>Resources</h1><p class="intro">Find assignments, practice exams, datasets, and references.</p>
+  <nav class="section-nav" aria-label="Resource groups">
+    {% for group in groups %}<a href="#{{ group.id }}">{{ group.title }}</a>{% endfor %}
+  </nav>
+</header>
+{% include "search.html" %}
+<div class="resource-grid" data-catalog data-resource-grid>
+  {% for group in groups %}
+  <section class="card" id="{{ group.id }}" data-resource-position="{{ loop.index0 }}" aria-labelledby="group-{{ group.id }}">
+    <h2 id="group-{{ group.id }}">{{ group.title }}</h2>
+    {{ items(group["items"]) }}
+    {% if group.get("previous") %}
+    <details open><summary>Previous-term examples</summary>
+      <p class="resource-type">Fall 2026 exam solutions · supplemental practice<br>2016 practice final and solutions · supplemental practice</p>
+      {{ items(group.previous) }}
+    </details>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

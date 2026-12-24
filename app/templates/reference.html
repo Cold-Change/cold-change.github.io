@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<header class="hero">
+  <a class="back" href="/resources/">All resources</a>
+  <p class="resource-type">{{ reference.label }}</p>
+  <h1>{{ reference.title }}</h1>
+  <p class="intro">{{ reference.description }}</p>
+</header>
+<section class="section" aria-label="External destinations">
+  <ul class="resource-list">
+    {% for label, url, hostname in reference.links %}
+    <li><a href="{{ url }}" target="_blank" rel="noopener">{{ label }} <span aria-hidden="true">↗</span>
+      <span class="visually-hidden">(opens in a new tab)</span></a>
+      <span class="separate resource-type">{{ hostname }} · Opens in a new tab</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

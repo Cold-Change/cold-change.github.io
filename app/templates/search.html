@@ -1,0 +1,8 @@
+<div data-search hidden>
+  <label class="filters" for="course-filter">{{ search_label }}
+    <input id="course-filter" type="search" placeholder="{{ search_placeholder }}">
+  </label>
+  <p class="filter-count" data-search-count role="status">{{ result_count }}</p>
+  <ol class="search-results" data-search-results hidden></ol>
+  <script type="application/json" data-search-index>{{ search_index | tojson }}</script>
+</div>

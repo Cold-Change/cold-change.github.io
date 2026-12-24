@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block content %}
+<header class="hero">
+  <a class="back" href="/">All chapters</a>
+  <p class="chapter-code">Chapter {{ chapter.number }}</p>
+  <h1>{{ chapter.title }}</h1>
+  <p class="intro">{{ chapter.summary }}</p>
+  <div class="actions">
+    <a class="button" href="#slides" data-open-slides>Lecture slides</a>
+    <a href="#practice">Practice</a>
+    <a href="/schedule/">Course schedule</a>
+  </div>
+</header>
+<section class="section" id="slides" aria-labelledby="slides-title" tabindex="-1">
+  <h2 id="slides-title">Lecture slides</h2>
+  <details data-slides hidden>
+    <summary>View slides on this page</summary>
+    <iframe class="frame deck-frame" data-src="{{ chapter.slides }}" title="Chapter {{ chapter.number }} slides" allowfullscreen></iframe>
+  </details>
+  <div class="actions"><a href="{{ chapter.slides }}" target="_blank" rel="noopener">Open full-screen slides <span class="visually-hidden">(opens in a new tab)</span></a></div>
+</section>
+{% include "practice.html" %}
+<section class="section" aria-labelledby="homework-title">
+  <h2 id="homework-title">Homework and resources</h2>
+  <ul class="resource-list">
+    <li><a href="{{ chapter.homework }}">Chapter {{ chapter.number }} homework and solutions</a></li>
+    {% for entry in chapter.related %}<li><a href="{{ entry.url }}">{{ entry.title }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

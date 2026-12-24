@@ -5,6 +5,7 @@ Personal website built with Quarto. The Teaching section lists STAT 117 Introduc
 - [Published site](https://cold-change.github.io/)
 - [Editable course files](teaching/STAT117/)
 - [Original course source](https://github.com/lu08/lu08.github.io/tree/ade5dfef9ba22fd84e1ec54fe7c010fb4c6367ac/teaching/STAT117)
+- [STAT 117 catalog build and pilot](app/README.md)
 
 ## Local preview
 

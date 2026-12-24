@@ -1,0 +1,18 @@
+<a class="skip" href="#main-content">Skip to course content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="identity" href="/"><strong>STAT 117</strong><span>{{ term }}</span></a>
+    <nav class="course-nav" aria-label="Course navigation">
+      {% for label, url in navigation.items() %}<a href="{{ url }}"{% if selected == label %} aria-current="{{ 'page' if url == page_url else 'location' }}"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+    <label class="appearance" for="course-appearance">Appearance
+      <select id="course-appearance" data-appearance>
+        <option value="default">Default</option>
+        <option value="plant">Plant / Nature</option>
+        <option value="cozy">Pink / Pastel Cozy</option>
+        <option value="light">Light Professional</option>
+        <option value="dark">Dark Professional</option>
+      </select>
+    </label>
+  </div>
+</header>

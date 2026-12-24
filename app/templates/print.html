@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>STAT 117 syllabus · {{ term }}</title>
+  <base href="{{ public_url }}/">
+  <style>
+    @page { size: letter; margin: .7in; }
+    :root { color-scheme: light; }
+    body { font: 10.5pt/1.4 system-ui, sans-serif; color: #151515; background: #fff; max-width: 7.1in; margin: auto; }
+    h1 { font-size: 21pt; margin-bottom: .12in; }
+    h2 { font-size: 15pt; margin-bottom: .08in; break-after: avoid; }
+    a { color: #151515; }
+    p, li { margin-block: .055in .1in; }
+    table { border-collapse: collapse; width: 100%; }
+    tr { break-inside: avoid; }
+    th, td { vertical-align: top; text-align: left; padding: .055in .07in; border-bottom: 1px solid #bbb; }
+    th { border-top: 2px solid #333; }
+    th:first-child { min-width: .78in; }
+    .row-links { display: none; }
+  </style>
+</head>
+<body><main>
+  <header><h1>STAT 117 · Introduction to Statistics</h1>
+    <p><strong>{{ term }} · Section 003</strong></p><p>Syllabus</p>
+  </header>
+  {{ syllabus }}
+  <h2>Tentative course schedule</h2>
+  <p>Dates and topics may change. Updates will be announced in class and by email.</p>
+  {% include "schedule_table.html" %}
+  {{ calendar_notes }}
+</main></body>
+</html>

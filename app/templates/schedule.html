@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<header class="hero"><h1>Course schedule</h1><p class="intro">{{ term }}</p></header>
+<section class="section" aria-label="Schedule details">
+  <div class="notice"><strong>Tentative schedule</strong>
+    <p>Dates and topics may change. Updates will be announced in class and by email.</p>
+  </div>
+  {% include "schedule_table.html" %}
+  {{ calendar_notes }}
+  <p><a href="/syllabus/">View the course syllabus</a></p>
+</section>
+{% endblock %}
