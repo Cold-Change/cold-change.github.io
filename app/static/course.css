@@ -1,3 +1,29 @@
+/* Latin heading fonts from Fontsource 5.3.1. Licenses are in assets/fonts. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url("fonts/lora-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("fonts/crimson-pro-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --background: #f2f2f2;
@@ -20,7 +46,7 @@
 [data-theme="cozy"] {
   --background: #f9edf4; --surface: #fff9fc; --soft: #f6dfec;
   --text: #361c2c; --muted: #624052; --border: #d1aabd;
-  --accent: #793555; --on-accent: #fff; --radius: 24px; --title: Georgia, serif;
+  --accent: #793555; --on-accent: #fff; --radius: 24px; --title: "DM Sans", sans-serif;
 }
 [data-theme="light"] {
   --background: #eef2f7; --surface: #fff; --soft: #e7effc;
@@ -32,6 +58,21 @@
   --background: #121927; --surface: #1b2638; --soft: #233b56;
   --text: #eff5ff; --muted: #bccade; --border: #596e8c;
   --accent: #b0d3ff; --on-accent: #15233b;
+}
+[data-theme="blue"] {
+  --background: #e5f4fb; --surface: #f8fdff; --soft: #cae8f5;
+  --text: #102e42; --muted: #36566e; --border: #8db9cc;
+  --accent: #075577; --on-accent: #fff; --title: "Atkinson Hyperlegible", sans-serif;
+}
+[data-theme="lavender"] {
+  --background: #f0ebfa; --surface: #fdfbff; --soft: #e9dff8;
+  --text: #261b38; --muted: #53446a; --border: #b9a7d3;
+  --accent: #553187; --on-accent: #fff; --title: Lora, serif;
+}
+[data-theme="amber"] {
+  --background: #f8efd9; --surface: #fffaf0; --soft: #f2e1b9;
+  --text: #342616; --muted: #604a34; --border: #c7ad80;
+  --accent: #704011; --on-accent: #fff; --title: "Crimson Pro", serif;
 }
 
 * { box-sizing: border-box; }
@@ -170,6 +211,16 @@ input[type="search"], select {
 .schedule .row-links { margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .1rem .5rem; font-size: .85rem; }
 .frame { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .deck-frame { aspect-ratio: 16 / 9; min-height: 12rem; margin-top: .65rem; }
+.deck-view { position: relative; height: 100vh; height: 100dvh; }
+.deck-view iframe { display: block; width: 100%; height: 100%; border: 0; }
+.deck-return {
+  position: absolute;
+  left: max(.75rem, env(safe-area-inset-left));
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  z-index: 1;
+  min-height: 44px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
 .question-set + .question-set { margin-top: 1.35rem; }
 .question { margin: .65rem 0; padding: .8rem 1rem; border-left: 3px solid var(--border); background: var(--background); border-radius: 0 8px 8px 0; }
 .question p { margin-bottom: .5rem; }

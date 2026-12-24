@@ -29,10 +29,76 @@
     "chapter": 1,
     "group": "Chapter review",
     "anchor": "exercise-1.6",
-    "citation": "Exercise 1.6 · parts a–c",
-    "prompt": "A student survey records age in years, the type of extracurricular activity, and time spent in ordered ranges. Identify the level of measurement for each variable.",
-    "hint": "Consider whether each set of values gives a measured quantity, a label, or a rank.",
-    "solution": "AGE is continuous in the exercise. EXTRAC is nominal because activity types are unordered. TIME is ordinal because the coding groups hours into ordered ranges."
+    "citation": "Exercise 1.6 · part a",
+    "prompt": "A student survey records AGE in years. What is its level of measurement in the exercise?",
+    "hint": "Think about what a difference of one year tells you about two students.",
+    "choices": [
+      {
+        "text": "Nominal",
+        "feedback": "A value in years measures age. It does more than name a group."
+      },
+      {
+        "text": "Ordinal",
+        "feedback": "The ages can be ordered, and the differences in years also have a measurable meaning."
+      },
+      {
+        "text": "Continuous",
+        "feedback": ""
+      }
+    ],
+    "correct": 2,
+    "short": "AGE is continuous.",
+    "solution": "The exercise treats age in years as a measured quantity. A difference of two years has the same meaning anywhere on the scale."
+  },
+  {
+    "chapter": 1,
+    "group": "Chapter review",
+    "anchor": "exercise-1.6",
+    "citation": "Exercise 1.6 · part b",
+    "prompt": "A student survey records EXTRAC as the type of extracurricular activity on which a student spends the most time, such as sports, student government, or clubs. What is its level of measurement?",
+    "hint": "Consider whether the activity types have a natural order.",
+    "choices": [
+      {
+        "text": "Nominal",
+        "feedback": ""
+      },
+      {
+        "text": "Ordinal",
+        "feedback": "The numeric codes label the activity types. They do not rank them."
+      },
+      {
+        "text": "Continuous",
+        "feedback": "This variable records an activity category rather than the number of hours spent on it."
+      }
+    ],
+    "correct": 0,
+    "short": "EXTRAC is nominal.",
+    "solution": "The categories include sports, student government, clubs and organizations, and none. The code for each category is a label, so changing the codes would leave the meaning of the responses the same."
+  },
+  {
+    "chapter": 1,
+    "group": "Chapter review",
+    "anchor": "exercise-1.6",
+    "citation": "Exercise 1.6 · part c",
+    "prompt": "A student survey records TIME spent on extracurricular activities in ranges such as 1–2, 3–5, and 6–10 hours per week. What is the level of measurement of the recorded variable?",
+    "hint": "Consider what you know about the order of the categories and what you know about an individual's exact hours.",
+    "choices": [
+      {
+        "text": "Nominal",
+        "feedback": "The ranges have a natural order from less time to more time."
+      },
+      {
+        "text": "Ordinal",
+        "feedback": ""
+      },
+      {
+        "text": "Continuous",
+        "feedback": "The survey records a range, so the value does not give the exact number of hours."
+      }
+    ],
+    "correct": 1,
+    "short": "TIME is ordinal.",
+    "solution": "The codes correspond to time ranges in increasing order. The order gives a ranking, while the difference between two codes cannot be interpreted as an exact difference in hours."
   },
   {
     "chapter": 1,
@@ -58,6 +124,15 @@
     "correct": 1,
     "short": "CURSMOKE1 is dichotomous.",
     "solution": "The two possible outcomes are no and yes. The 0 and 1 codes label those outcomes."
+  },
+  {
+    "chapter": 1,
+    "group": "Chapter review",
+    "anchor": "exercise-1.8",
+    "citation": "Exercise 1.8 · parts b and c",
+    "prompt": "The Framingham exercise records average cigarettes smoked per day (CIGPDAY1) and body mass index (BMI1). Identify the measure type of each variable and explain your reasoning.",
+    "hint": "Consider whether either variable can take a fractional value.",
+    "solution": "Both are continuous in the exercise. An average number of cigarettes per day can include a fraction even though cigarettes are counted individually, and BMI is a numeric measurement that can include decimals."
   },
   {
     "chapter": 2,

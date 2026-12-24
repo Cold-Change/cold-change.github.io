@@ -2,7 +2,7 @@
 
 (() => {
   const key = "stat117.appearance";
-  const themes = new Set(["default", "plant", "cozy", "light", "dark"]);
+  const themes = new Set(["default", "plant", "cozy", "light", "dark", "blue", "lavender", "amber"]);
   let theme = "default";
   try {
     const saved = localStorage.getItem(key);

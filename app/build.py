@@ -134,6 +134,8 @@ def assemble(out, public_url, executable):
     for chapter in catalog["chapters"]:
         render(out, f'chapters/{chapter["number"]}/index.html', "chapter.html", context, title=chapter["title"],
                selected="Chapters", page_url=chapter["url"], chapter=chapter)
+        render(out, chapter["url"].strip("/") + "/slides/index.html", "slides.html", context,
+               title=f'Chapter {chapter["number"]} slides', chapter=chapter)
     render(out, "schedule/index.html", "schedule.html", context, title="Course schedule", selected="Schedule", page_url="/schedule/")
     render(out, "syllabus/index.html", "syllabus.html", context, title="Syllabus", selected="Syllabus", page_url="/syllabus/")
     render(out, "resources/index.html", "resources.html", context, title="Resources", selected="Resources",

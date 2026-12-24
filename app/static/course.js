@@ -74,15 +74,16 @@ if (search) {
 const resourceGrid = document.querySelector("[data-resource-grid]");
 if (resourceGrid) {
   const narrow = matchMedia("(max-width: 34rem)");
-  const cards = [...resourceGrid.querySelectorAll("[data-resource-position]")];
-  const stacks = [document.createElement("div"), document.createElement("div")];
+  const cards = [...resourceGrid.querySelectorAll("[data-resource-column]")];
+  const columns = {left: document.createElement("div"), right: document.createElement("div")};
+  const stacks = Object.values(columns);
   for (const stack of stacks) stack.className = "resource-stack";
   const arrange = () => {
     if (narrow.matches) {
       resourceGrid.replaceChildren(...cards);
       return;
     }
-    stacks.forEach((stack, index) => stack.append(cards[index], cards[index + 2]));
+    for (const card of cards) columns[card.dataset.resourceColumn].append(card);
     resourceGrid.replaceChildren(...stacks);
   };
   narrow.addEventListener("change", arrange);

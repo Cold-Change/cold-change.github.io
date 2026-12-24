@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block body %}
+  <main class="deck-view">
+    <h1 class="visually-hidden">{{ title }}</h1>
+    <a class="button deck-return" href="{{ chapter.url }}#slides">Back to Chapter {{ chapter.number }}</a>
+    <iframe src="{{ chapter.slides }}" title="Chapter {{ chapter.number }} slides" allowfullscreen></iframe>
+  </main>
+{% endblock %}

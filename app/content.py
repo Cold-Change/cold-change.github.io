@@ -287,10 +287,11 @@ def read_catalog():
         resource("USArrests · data notes", "/topics/USArrests_doc.html"),
         resource("Stem and leaf plot handout", path_url(f"{FILES}/all_lectures/Stem and leaf.pdf")),
     ] + [resource(entry["title"], f"/resources/{key}/", words=entry["description"]) for key, entry in external.items()]
-    groups = [{"id": "assignments", "title": "Assignments", "items": assignments},
-              {"id": "exams", "title": "Practice exams", "items": exams, "previous": previous},
-              {"id": "datasets", "title": "Datasets", "items": datasets},
-              {"id": "references", "title": "Course references", "items": supplemental}]
+    groups = [{"id": "assignments", "title": "Assignments", "items": assignments, "column": "left"},
+              {"id": "homework", "title": "Homework", "items": original_entries("#homework a[href]"), "column": "right"},
+              {"id": "exams", "title": "Practice exams", "items": exams, "previous": previous, "column": "right"},
+              {"id": "datasets", "title": "Datasets", "items": datasets, "column": "left"},
+              {"id": "references", "title": "Course references", "items": supplemental, "column": "right"}]
     resource_search = []
     for group in groups:
         for entry in group["items"] + group.get("previous", []):
